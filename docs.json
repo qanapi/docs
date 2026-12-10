@@ -53,7 +53,8 @@
           {
             "group": "Karst_Gorge",
             "pages": [
-              "karst_gorge/sdks"
+              "karst_gorge/sdks",
+              "karst_gorge/switching-algorithms"
             ]
           },
           {

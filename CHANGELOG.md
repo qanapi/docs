@@ -4,6 +4,18 @@ All notable changes to the Qanapi documentation site (https://docs.qanapi.com) a
 to 1.2.1 were assigned from the commit history when this file was created on 2026-10-13, and each of those dates is the
 date of the last commit in that release.
 
+## [Unreleased]
+
+### Added
+
+- "Switching Algorithms" page in the Karst_Gorge section, covering how to create a new Encryption Configuration,
+  assign it to an API key, decrypt with the old configuration, and encrypt with the new one.
+
+### Changed
+
+- The last step of the Quickstart now points to the SDKs page.
+- The Configurations page now links to the Switching Algorithms page.
+
 ## [1.4.0] - 2026-10-22
 
 ### Added
