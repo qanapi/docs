@@ -819,6 +819,176 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
 
+  /v3/encryption/{proxy}/swap/{targetProxy}:
+    post:
+      summary: "Swap to another configuration"
+      description: >-
+        Decrypts up to 100 strings with the source encryption configuration and encrypts them again with
+        the target encryption configuration. Each string keeps the classification it was encrypted with,
+        and the caller must have access to that classification. A string that fails does not stop the
+        others: it is returned as null in "data" and reported in "errors" by its index in the request.
+        The x-qanapi-classification and x-qanapi-destination headers are not used by this endpoint.
+      parameters:
+        - name: proxy
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "The proxy slug of the encryption configuration the strings were encrypted with."
+        - name: targetProxy
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >-
+            The proxy slug of the encryption configuration to encrypt the strings with. It must be
+            different from proxy.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - data
+              properties:
+                data:
+                  type: array
+                  description: "The encrypted strings to swap, in any order."
+                  minItems: 1
+                  maxItems: 100
+                  items:
+                    type: string
+            example: {
+              "data": [
+                "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                "qanapi:not-a-valid-encrypted-string"
+              ]
+            }
+      responses:
+        '200':
+          description: >-
+            Swapped data. The response is 200 even when some strings fail; check "errors" for failures.
+          headers:
+            X-Qanapi-Action-Count:
+              description: "The number of completed decrypt and encrypt operations. Each swapped string counts as 2."
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - errors
+                properties:
+                  data:
+                    type: array
+                    description: "The swapped strings in the same order as the request. A failed string is null."
+                    items:
+                      type: string
+                      nullable: true
+                  errors:
+                    type: array
+                    description: "One entry for each string that failed. Empty when every string was swapped."
+                    items:
+                      type: object
+                      required:
+                        - index
+                        - message
+                      properties:
+                        index:
+                          type: integer
+                          description: "The position of the failed string in the request's data array."
+                        message:
+                          type: string
+              examples:
+                all_swapped:
+                  summary: All strings swapped
+                  value: {
+                    "data": [
+                      "qanapi:MQ:MDFreWVwc2hkZmZhM2cwZHZ4c2t6cmRqNGI:Zm9vYmFyYmF6cXV4cXV1eA:$",
+                      "qanapi:MQ:MDFreWVwc2hkcDduNHE1OHYwN3d3cGJ0OGI:YmF6cXV4Zm9vYmFycXV1eA:$"
+                    ],
+                    "errors": []
+                  }
+                some_failed:
+                  summary: Some strings failed
+                  value: {
+                    "data": [
+                      "qanapi:MQ:MDFreWVwc2hkZmZhM2cwZHZ4c2t6cmRqNGI:Zm9vYmFyYmF6cXV4cXV1eA:$",
+                      "qanapi:MQ:MDFreWVwc2hkcDduNHE1OHYwN3d3cGJ0OGI:YmF6cXV4Zm9vYmFycXV1eA:$",
+                      null
+                    ],
+                    "errors": [
+                      {
+                        "index": 2,
+                        "message": "Decryption failed: Invalid string: Invalid encrypted string format."
+                      }
+                    ]
+                  }
+                other_configuration:
+                  summary: String encrypted with a different configuration
+                  value: {
+                    "data": [null],
+                    "errors": [
+                      {
+                        "index": 0,
+                        "message": "Invalid permission to perform action"
+                      }
+                    ]
+                  }
+                no_classification_access:
+                  summary: Caller cannot access the string's classification
+                  value: {
+                    "data": [null],
+                    "errors": [
+                      {
+                        "index": 0,
+                        "message": "You do not have access to this classification.
+                          Contact your administrator if you think this is incorrect."
+                      }
+                    ]
+                  }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: >-
+            Not Found. Either proxy slug does not exist, belongs to a deleted configuration, or is not
+            available to the API key.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: "API key not found"
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              examples:
+                too_many_strings:
+                  summary: More than 100 strings
+                  value:
+                    message: "The data field must not have more than 100 items."
+                    errors:
+                      data:
+                        - "The data field must not have more than 100 items."
+                same_proxy:
+                  summary: Source and target proxy are the same
+                  value:
+                    message: "The target proxy must be different from the source proxy."
+                    errors:
+                      targetProxy:
+                        - "The target proxy must be different from the source proxy."
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
   /v3/classifications:
     get:
       summary: List classifications
@@ -1149,6 +1319,10 @@ components:
         configuration_id:
           type: integer
           nullable: true
+        target_configuration_id:
+          type: integer
+          nullable: true
+          description: "For a swap request, the configuration the data was encrypted to. Null for other requests."
         request_id:
           type: string
           nullable: true
