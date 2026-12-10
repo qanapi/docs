@@ -4,7 +4,7 @@ All notable changes to the Qanapi documentation site (https://docs.qanapi.com) a
 to 1.2.1 were assigned from the commit history when this file was created on 2026-10-13, and each of those dates is the
 date of the last commit in that release.
 
-## [Unreleased]
+## [1.5.0] - 2026-12-10
 
 ### Changed
 
