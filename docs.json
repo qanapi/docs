@@ -53,8 +53,7 @@
           {
             "group": "Karst_Gorge",
             "pages": [
-              "karst_gorge/sdks",
-              "karst_gorge/switching-algorithms"
+              "karst_gorge/sdks"
             ]
           },
           {
@@ -273,44 +272,6 @@
                 "openapi": "openapi/stand-alone/v3.yaml",
                 "pages": [
                   "GET /api/v3/qanapi-public-key"
-                ]
-              }
-            ]
-          },
-          {
-            "version": "2.x",
-            "groups": [
-              {
-                "group": "Details",
-                "pages": [
-                  "v2/headers"
-                ]
-              },
-              {
-                "group": "Authentication",
-                "openapi": "openapi/openapi.yaml",
-                "pages": [
-                  "POST /v2/auth/login",
-                  "POST /v2/auth/refresh",
-                  "POST /v2/auth/revoke",
-                  "POST /v2/auth/logout",
-                  "GET /v2/auth/userdetails"
-                ]
-              },
-              {
-                "group": "Encryption",
-                "openapi": "openapi/openapi.yaml",
-                "pages": [
-                  "POST /v2/encrypt",
-                  "POST /v2/decrypt"
-                ]
-              },
-              {
-                "group": "API Keys",
-                "openapi": "openapi/openapi.yaml",
-                "pages": [
-                  "PATCH /v2/api-keys/{apiKey}/rotate",
-                  "PATCH /v2/api-keys/{apiKey}/revoke"
                 ]
               }
             ]

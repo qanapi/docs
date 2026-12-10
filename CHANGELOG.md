@@ -6,15 +6,15 @@ date of the last commit in that release.
 
 ## [Unreleased]
 
-### Added
-
-- "Switching Algorithms" page in the Karst_Gorge section, covering how to create a new Encryption Configuration,
-  assign it to an API key, decrypt with the old configuration, and encrypt with the new one.
-
 ### Changed
 
 - The last step of the Quickstart now points to the SDKs page.
-- The Configurations page now links to the Switching Algorithms page.
+
+### Removed
+
+- The 2.x API reference is no longer published. Its endpoints moved from `openapi/openapi.yaml` to
+  `openapi/v2.yaml`, which `.mintignore` keeps off the site together with the `v2/` pages, so the 2.x docs can be
+  restored without recreating them.
 
 ## [1.4.0] - 2026-10-22
 
