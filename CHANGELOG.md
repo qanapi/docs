@@ -4,6 +4,18 @@ All notable changes to the Qanapi documentation site (https://docs.qanapi.com) a
 to 1.2.1 were assigned from the commit history when this file was created on 2026-10-13, and each of those dates is the
 date of the last commit in that release.
 
+## [1.5.0] - 2026-12-10
+
+### Changed
+
+- The last step of the Quickstart now points to the SDKs page.
+
+### Removed
+
+- The 2.x API reference is no longer published. Its endpoints moved from `openapi/openapi.yaml` to
+  `openapi/v2.yaml`, which `.mintignore` keeps off the site together with the `v2/` pages, so the 2.x docs can be
+  restored without recreating them.
+
 ## [1.4.0] - 2026-10-22
 
 ### Added
