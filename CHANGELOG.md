@@ -4,6 +4,22 @@ All notable changes to the Qanapi documentation site (https://docs.qanapi.com) a
 to 1.2.1 were assigned from the commit history when this file was created on 2026-10-13, and each of those dates is the
 date of the last commit in that release.
 
+## [Unreleased]
+
+### Added
+
+- The API reference documents the new swap endpoint, `POST /v3/encryption/{proxy}/swap/{targetProxy}`, which
+  decrypts up to 100 strings with one encryption configuration and encrypts them again with another.
+- The `ApiLog` schema now includes `target_configuration_id`, the configuration a swap request encrypted the data to.
+- A Response Headers section on the v1 and v3 Custom Headers pages explains the monthly API action limit, the usage
+  headers, and the rate limit headers.
+- Every v1 and v3 endpoint in the API reference now lists its response headers: `X-Qanapi-Api-Limit`,
+  `X-Qanapi-Api-Count`, `X-Qanapi-Api-Remaining`, `X-Qanapi-Action-Count`, `X-RateLimit-Limit`, and
+  `X-RateLimit-Remaining`.
+- Every v1 and v3 endpoint in the API reference now documents the `429 Too Many Requests` response, with its
+  `Retry-After` and `X-RateLimit-Reset` headers, and the `503 Service Unavailable` response sent once the monthly
+  limit is reached.
+
 ## [1.5.0] - 2026-12-10
 
 ### Changed

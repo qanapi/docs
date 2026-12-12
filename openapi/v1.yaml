@@ -30,6 +30,10 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '422':
           $ref: '#/components/responses/InvalidMode'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     parameters:
       - $ref: '#/components/parameters/proxy'
       - $ref: '#/components/parameters/qanapiMode'
@@ -68,9 +72,62 @@ components:
       schema:
         type: string
       description: A URL to forward the encrypted data to.  All non-qanapi headers will be forwarded to the destination.
+  headers:
+    QanapiApiLimit:
+      description: >-
+        The number of API actions your plan allows each month. Sent on every response once the API key is
+        authenticated.
+      schema:
+        type: integer
+    QanapiApiCount:
+      description: >-
+        The number of API actions your account has used this month, including this request's. Counts start over on
+        the first of each month (UTC).
+      schema:
+        type: integer
+    QanapiApiRemaining:
+      description: "The number of API actions your account has left this month. It is 0 once the limit is reached."
+      schema:
+        type: integer
+    QanapiActionCount:
+      description: >-
+        The number of API actions this request completed. Each encrypted or decrypted value counts as 1. Only
+        successful requests count toward your monthly limit. Sent only when the request completed at least one
+        action.
+      schema:
+        type: integer
+    RateLimitLimit:
+      description: "The number of requests allowed each minute."
+      schema:
+        type: integer
+    RateLimitRemaining:
+      description: "The number of requests left in the current minute."
+      schema:
+        type: integer
+    RetryAfter:
+      description: "The number of seconds to wait before retrying."
+      schema:
+        type: integer
+    RateLimitReset:
+      description: "The Unix timestamp, in seconds, at which requests are allowed again."
+      schema:
+        type: integer
   responses:
     ProxyResponse:
       description: Successful operation
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-Qanapi-Action-Count:
+          $ref: '#/components/headers/QanapiActionCount'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
@@ -85,6 +142,11 @@ components:
           }
     BadRequest:
       description: Invalid headers
+      headers:
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
@@ -103,6 +165,17 @@ components:
               }
     InvalidMode:
       description: Invalid mode
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
@@ -110,6 +183,50 @@ components:
             additionalProperties: true
           example: {
             "error": "Invalid mode provided"
+          }
+    TooManyRequests:
+      description: >-
+        Too Many Requests. The API key, or the IP address after repeated failed authentications, sent too many
+        requests this minute.
+      headers:
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+        X-RateLimit-Reset:
+          $ref: '#/components/headers/RateLimitReset'
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: true
+          example: {
+            "message": "Too many requests."
+          }
+    ApiLimitReached:
+      description: >-
+        Service Unavailable. Your account has used all of its API actions for this month. Requests are allowed again
+        when the count starts over on the first of the month.
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: true
+          example: {
+            "message": "API limit reached."
           }
   securitySchemes:
     ApiKey:
