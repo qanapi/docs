@@ -1,6 +1,7 @@
 ---
 title: Custom Headers
-description: "Unique headers used in API v1 to control authentication, data selection, and request routing."
+description: "Unique headers used in API v1 to control authentication, data selection, and request routing, and the
+headers that report your API usage."
 ---
 
 API v1 uses custom HTTP headers to provide metadata for encryption, decryption, and authentication for legacy proxy
@@ -39,6 +40,73 @@ requests.
     When using `X-Qanapi-Destination`, all non-Qanapi headers will be forwarded to the destination URL along with the
     processed payload.
 </Warning>
+
+# Response Headers
+
+Every response tells you how much of your plan and rate limit you have used, so your application can slow down before
+it is blocked. When you use `X-Qanapi-Destination`, these headers are added to the destination's response.
+
+## API Usage
+
+Your plan allows a number of API actions each month. Each encrypted or decrypted value counts as 1 action. Only
+successful requests count, and every count starts over on the first of the month (UTC). The usage headers are sent on
+every response once your API key is authenticated.
+
+<ResponseField name="X-Qanapi-Api-Limit" type="integer">
+    The number of API actions your plan allows each month.
+</ResponseField>
+
+<ResponseField name="X-Qanapi-Api-Count" type="integer">
+    The number of API actions your account has used this month, including this request's.
+</ResponseField>
+
+<ResponseField name="X-Qanapi-Api-Remaining" type="integer">
+    The number of API actions your account has left this month.
+</ResponseField>
+
+<ResponseField name="X-Qanapi-Action-Count" type="integer">
+    The number of API actions this request completed. Only sent when the request completed at least one action.
+</ResponseField>
+
+<Warning>
+    Once `X-Qanapi-Api-Remaining` reaches 0, every request is rejected with `503 Service Unavailable` and the message
+    `API limit reached.` until the count starts over. We email you when you have used most of your limit, and again
+    when you reach all of it.
+</Warning>
+
+## Rate Limits
+
+Each API key may send a limited number of requests every minute. Failed authentications are also limited for each IP
+address, which protects your API keys from being guessed.
+
+<ResponseField name="X-RateLimit-Limit" type="integer">
+    The number of requests allowed each minute.
+</ResponseField>
+
+<ResponseField name="X-RateLimit-Remaining" type="integer">
+    The number of requests left in the current minute.
+</ResponseField>
+
+When you send too many requests, the response is `429 Too Many Requests` and it adds these headers:
+
+<ResponseField name="Retry-After" type="integer">
+    The number of seconds to wait before retrying.
+</ResponseField>
+
+<ResponseField name="X-RateLimit-Reset" type="integer">
+    The Unix timestamp, in seconds, at which requests are allowed again.
+</ResponseField>
+
+```http Response
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Qanapi-Api-Limit: 10000
+X-Qanapi-Api-Count: 2504
+X-Qanapi-Api-Remaining: 7496
+X-Qanapi-Action-Count: 2
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 58
+```
 
 <Card title="Try it out" icon="vial" href="/v1/overview">
     Learn more about legacy v1 proxy requests in the overview.

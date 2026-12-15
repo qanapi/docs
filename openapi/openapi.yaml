@@ -29,6 +29,17 @@ paths:
       responses:
         '200':
           description: List of roles
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -39,6 +50,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/configurations:
     get:
@@ -46,6 +61,17 @@ paths:
       responses:
         '200':
           description: List of configurations
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -56,6 +82,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     post:
       summary: Create configuration
       requestBody:
@@ -84,6 +114,17 @@ paths:
       responses:
         '201':
           description: Configuration created
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -94,6 +135,10 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/configurations/{configuration}:
     parameters:
@@ -108,6 +153,17 @@ paths:
       responses:
         '200':
           description: Configuration details
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -118,6 +174,10 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     patch:
       summary: Update configuration
       requestBody:
@@ -135,6 +195,17 @@ paths:
       responses:
         '200':
           description: Configuration updated
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -147,11 +218,26 @@ paths:
           $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     delete:
       summary: Delete configuration
       responses:
         '204':
           description: Configuration deleted
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -160,6 +246,10 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/users:
     get:
@@ -167,6 +257,17 @@ paths:
       responses:
         '200':
           description: List of users
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -177,6 +278,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     post:
       summary: Create user
       requestBody:
@@ -198,6 +303,17 @@ paths:
       responses:
         '201':
           description: User created
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -208,6 +324,10 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/users/me:
     get:
@@ -215,6 +335,17 @@ paths:
       responses:
         '200':
           description: User details
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -223,6 +354,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/users/{user}:
     parameters:
@@ -236,6 +371,17 @@ paths:
       responses:
         '200':
           description: User details
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -246,6 +392,10 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     patch:
       summary: Update user
       requestBody:
@@ -267,12 +417,34 @@ paths:
       responses:
         '200':
           description: User updated
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
         '400':
           description: Bad Request
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -289,13 +461,39 @@ paths:
           $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     delete:
       summary: Delete user
       responses:
         '204':
           description: User deleted
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
         '400':
           description: Bad Request
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -310,6 +508,10 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/users/{user}/restore:
     patch:
@@ -323,12 +525,34 @@ paths:
       responses:
         '200':
           description: User restored
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/User'
         '400':
           description: Bad Request
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -343,6 +567,10 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/api-keys:
     get:
@@ -350,6 +578,17 @@ paths:
       responses:
         '200':
           description: List of API Keys
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -360,6 +599,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/api-keys/{apiKey}:
     get:
@@ -373,6 +616,17 @@ paths:
       responses:
         '200':
           description: API Key details
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -383,12 +637,27 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '404':
           description: Not Found
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
               example:
                 message: "API key not found"
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/api-keys/{apiKey}/rotate:
     post:
@@ -403,6 +672,17 @@ paths:
       responses:
         '200':
           description: API Key rotated
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -412,6 +692,17 @@ paths:
                     $ref: '#/components/schemas/ApiKeyString'
         '400':
           description: Bad Request
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -426,12 +717,27 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '404':
           description: Not Found
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
               example:
                 message: "API key not found"
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/api-keys/{apiKey}/revoke:
     post:
@@ -445,8 +751,30 @@ paths:
       responses:
         '204':
           description: API Key revoked
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
         '400':
           description: Bad Request
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -461,12 +789,27 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '404':
           description: Not Found
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
               example:
                 message: "API key not found"
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/logs/unified:
     get:
@@ -518,6 +861,17 @@ paths:
       responses:
         '200':
           description: Unified logs
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -533,6 +887,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/logs/activity:
     get:
@@ -564,6 +922,17 @@ paths:
       responses:
         '200':
           description: Activity logs
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -579,6 +948,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/logs/api:
     get:
@@ -602,6 +975,17 @@ paths:
       responses:
         '200':
           description: API logs
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -617,6 +1001,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/logs/qanapi-flow:
     get:
@@ -640,6 +1028,17 @@ paths:
       responses:
         '200':
           description: Qanapi Flow logs
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -655,6 +1054,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/encryption/{proxy}/encrypt:
     post:
@@ -692,6 +1095,19 @@ paths:
       responses:
         '200':
           description: "Encrypted data"
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-Qanapi-Action-Count:
+              $ref: '#/components/headers/QanapiActionCount'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -710,6 +1126,17 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           description: Forbidden
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -725,6 +1152,17 @@ paths:
                     message: "Unauthorized."
         '404':
           description: Not Found
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -738,8 +1176,21 @@ paths:
                   summary: Classification Not Found
                   value:
                     message: "Classification not found by {classificationId}."
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           description: Internal Server Error
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -753,6 +1204,8 @@ paths:
                   summary: Classification Access Error
                   value:
                     message: "Unable to check access to classification."
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/encryption/{proxy}/decrypt:
     post:
@@ -783,6 +1236,19 @@ paths:
       responses:
         '200':
           description: "Decrypted data"
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-Qanapi-Action-Count:
+              $ref: '#/components/headers/QanapiActionCount'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -799,6 +1265,11 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           description: Unauthorized
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -816,8 +1287,216 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
+
+  /v3/encryption/{proxy}/swap/{targetProxy}:
+    post:
+      summary: "Swap to another configuration"
+      description: >-
+        Decrypts up to 100 strings with the source encryption configuration and encrypts them again with
+        the target encryption configuration. Each string keeps the classification it was encrypted with,
+        and the caller must have access to that classification. A string that fails does not stop the
+        others: it is returned as null in "data" and reported in "errors" by its index in the request.
+        The x-qanapi-classification and x-qanapi-destination headers are not used by this endpoint.
+      parameters:
+        - name: proxy
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "The proxy slug of the encryption configuration the strings were encrypted with."
+        - name: targetProxy
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >-
+            The proxy slug of the encryption configuration to encrypt the strings with. It must be
+            different from proxy.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - data
+              properties:
+                data:
+                  type: array
+                  description: "The encrypted strings to swap, in any order."
+                  minItems: 1
+                  maxItems: 100
+                  items:
+                    type: string
+            example: {
+              "data": [
+                "qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$",
+                "qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$",
+                "qanapi:not-a-valid-encrypted-string"
+              ]
+            }
+      responses:
+        '200':
+          description: >-
+            Swapped data. The response is 200 even when some strings fail; check "errors" for failures.
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-Qanapi-Action-Count:
+              $ref: '#/components/headers/QanapiActionCount'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - errors
+                properties:
+                  data:
+                    type: array
+                    description: "The swapped strings in the same order as the request. A failed string is null."
+                    items:
+                      type: string
+                      nullable: true
+                  errors:
+                    type: array
+                    description: "One entry for each string that failed. Empty when every string was swapped."
+                    items:
+                      type: object
+                      required:
+                        - index
+                        - message
+                      properties:
+                        index:
+                          type: integer
+                          description: "The position of the failed string in the request's data array."
+                        message:
+                          type: string
+              examples:
+                all_swapped:
+                  summary: All strings swapped
+                  value: {
+                    "data": [
+                      "qanapi:MQ:MDFreWVwc2hkZmZhM2cwZHZ4c2t6cmRqNGI:Zm9vYmFyYmF6cXV4cXV1eA:$",
+                      "qanapi:MQ:MDFreWVwc2hkcDduNHE1OHYwN3d3cGJ0OGI:YmF6cXV4Zm9vYmFycXV1eA:$"
+                    ],
+                    "errors": []
+                  }
+                some_failed:
+                  summary: Some strings failed
+                  value: {
+                    "data": [
+                      "qanapi:MQ:MDFreWVwc2hkZmZhM2cwZHZ4c2t6cmRqNGI:Zm9vYmFyYmF6cXV4cXV1eA:$",
+                      "qanapi:MQ:MDFreWVwc2hkcDduNHE1OHYwN3d3cGJ0OGI:YmF6cXV4Zm9vYmFycXV1eA:$",
+                      null
+                    ],
+                    "errors": [
+                      {
+                        "index": 2,
+                        "message": "Decryption failed: Invalid string: Invalid encrypted string format."
+                      }
+                    ]
+                  }
+                other_configuration:
+                  summary: String encrypted with a different configuration
+                  value: {
+                    "data": [null],
+                    "errors": [
+                      {
+                        "index": 0,
+                        "message": "Invalid permission to perform action"
+                      }
+                    ]
+                  }
+                no_classification_access:
+                  summary: Caller cannot access the string's classification
+                  value: {
+                    "data": [null],
+                    "errors": [
+                      {
+                        "index": 0,
+                        "message": "You do not have access to this classification.
+                          Contact your administrator if you think this is incorrect."
+                      }
+                    ]
+                  }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: >-
+            Not Found. Either proxy slug does not exist, belongs to a deleted configuration, or is not
+            available to the API key.
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                message: "API key not found"
+        '422':
+          description: Unprocessable Entity
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+              examples:
+                too_many_strings:
+                  summary: More than 100 strings
+                  value:
+                    message: "The data must not have more than 100 items."
+                    errors:
+                      data:
+                        - "The data must not have more than 100 items."
+                same_proxy:
+                  summary: Source and target proxy are the same
+                  value:
+                    message: "The target proxy must be different from the source proxy."
+                    errors:
+                      targetProxy:
+                        - "The target proxy must be different from the source proxy."
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/classifications:
     get:
@@ -862,6 +1541,17 @@ paths:
       responses:
         '200':
           description: List of classifications
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -877,6 +1567,10 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
     post:
       summary: Create classification
@@ -889,6 +1583,17 @@ paths:
       responses:
         '201':
           description: Classification created
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -899,6 +1604,10 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
   /v3/classifications/{classification}:
     parameters:
@@ -912,6 +1621,17 @@ paths:
       responses:
         '200':
           description: Classification details
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -922,6 +1642,10 @@ paths:
           $ref: '#/components/responses/ForbiddenAndUnauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     patch:
       summary: Update classification
       requestBody:
@@ -933,6 +1657,17 @@ paths:
       responses:
         '200':
           description: Classification updated
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
           content:
             application/json:
               schema:
@@ -945,11 +1680,26 @@ paths:
           $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
     delete:
       summary: Delete classification
       responses:
         '204':
           description: Classification deleted
+          headers:
+            X-Qanapi-Api-Limit:
+              $ref: '#/components/headers/QanapiApiLimit'
+            X-Qanapi-Api-Count:
+              $ref: '#/components/headers/QanapiApiCount'
+            X-Qanapi-Api-Remaining:
+              $ref: '#/components/headers/QanapiApiRemaining'
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/RateLimitLimit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimitRemaining'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -958,6 +1708,10 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ApiLimitReached'
 
 components:
   securitySchemes:
@@ -993,6 +1747,51 @@ components:
       description: "The classification ID or slug to assign to the encrypted data."
       schema:
         type: string
+
+  headers:
+
+    # ==========================================
+    # V3 HEADERS
+    # ==========================================
+    QanapiApiLimit:
+      description: >-
+        The number of API actions your plan allows each month. Sent on every response once the API key is
+        authenticated.
+      schema:
+        type: integer
+    QanapiApiCount:
+      description: >-
+        The number of API actions your account has used this month, including this request's. Counts start over on
+        the first of each month (UTC).
+      schema:
+        type: integer
+    QanapiApiRemaining:
+      description: "The number of API actions your account has left this month. It is 0 once the limit is reached."
+      schema:
+        type: integer
+    QanapiActionCount:
+      description: >-
+        The number of API actions this request completed. Each encrypted or decrypted value counts as 1, and each
+        swapped string counts as 2. Only successful requests count toward your monthly limit. Sent only when the
+        request completed at least one action.
+      schema:
+        type: integer
+    RateLimitLimit:
+      description: "The number of requests allowed each minute."
+      schema:
+        type: integer
+    RateLimitRemaining:
+      description: "The number of requests left in the current minute."
+      schema:
+        type: integer
+    RetryAfter:
+      description: "The number of seconds to wait before retrying."
+      schema:
+        type: integer
+    RateLimitReset:
+      description: "The Unix timestamp, in seconds, at which requests are allowed again."
+      schema:
+        type: integer
 
   schemas:
 
@@ -1149,6 +1948,10 @@ components:
         configuration_id:
           type: integer
           nullable: true
+        target_configuration_id:
+          type: integer
+          nullable: true
+          description: "For a swap request, the configuration the data was encrypted to. Null for other requests."
         request_id:
           type: string
           nullable: true
@@ -1416,6 +2219,17 @@ components:
     # ==========================================
     BadRequest:
       description: Bad Request
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
@@ -1426,6 +2240,11 @@ components:
                 message: "Bad request."
     Unauthorized:
       description: Unauthorized
+      headers:
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
@@ -1434,6 +2253,17 @@ components:
             message: "Unauthorized."
     Forbidden:
       description: Forbidden
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
@@ -1442,6 +2272,17 @@ components:
             message: "User does not have the right permissions."
     ForbiddenAndUnauthorized:
       description: Forbidden
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
@@ -1457,6 +2298,17 @@ components:
                 message: "Unauthorized."
     NotFound:
       description: Not Found
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
@@ -1465,15 +2317,77 @@ components:
             message: "Resource not found."
     UnprocessableEntity:
       description: Unprocessable Entity
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/ValidationError'
     InternalServerError:
       description: Internal Server Error
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
           example:
             message: "An unexpected error occurred."
+    TooManyRequests:
+      description: >-
+        Too Many Requests. The API key, or the IP address after repeated failed authentications, sent too many
+        requests this minute.
+      headers:
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+        X-RateLimit-Reset:
+          $ref: '#/components/headers/RateLimitReset'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: "Too many requests."
+    ApiLimitReached:
+      description: >-
+        Service Unavailable. Your account has used all of its API actions for this month. Requests are allowed again
+        when the count starts over on the first of the month.
+      headers:
+        X-Qanapi-Api-Limit:
+          $ref: '#/components/headers/QanapiApiLimit'
+        X-Qanapi-Api-Count:
+          $ref: '#/components/headers/QanapiApiCount'
+        X-Qanapi-Api-Remaining:
+          $ref: '#/components/headers/QanapiApiRemaining'
+        X-RateLimit-Limit:
+          $ref: '#/components/headers/RateLimitLimit'
+        X-RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimitRemaining'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: "API limit reached."

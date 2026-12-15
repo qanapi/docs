@@ -88,7 +88,8 @@
                 "openapi": "openapi/openapi.yaml",
                 "pages": [
                   "POST /v3/encryption/{proxy}/encrypt",
-                  "POST /v3/encryption/{proxy}/decrypt"
+                  "POST /v3/encryption/{proxy}/decrypt",
+                  "POST /v3/encryption/{proxy}/swap/{targetProxy}"
                 ]
               },
               {
