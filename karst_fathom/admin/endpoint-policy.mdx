@@ -1,0 +1,140 @@
+---
+title: "The endpoint policy"
+sidebarTitle: "Endpoint policy"
+description: "Set the organization-wide policy every computer follows: models, sensitive data, protection mode, applications, receipts, and app settings."
+---
+
+The endpoint policy is the one set of rules every Mac and Windows computer in your organization follows. It decides which AI models people may use, what counts as sensitive and what happens to it, which AI applications are protected, and how the app behaves. Every published change is a new version.
+
+Everyone can view the policy under **Protection**, **Policy**. Owners and admins change and publish it. The page has sections for **AI models**, **Sensitive data**, **Routing**, **Applications**, **Context library**, **Receipts**, **Qanapi Fathom app**, and **Version history**.
+
+<Note>
+  Some descriptions on the Policy page mention Macs. Unless this page says otherwise, the settings apply to Windows PCs too.
+</Note>
+
+<Tip>
+  For a quick start, the **Protection** step of setup offers three presets: **Monitor only**, **Redact sensitive data (recommended)**, and **Strict**. Each one publishes a policy you can fine-tune here. See the [quickstart](/karst_fathom/quickstart).
+</Tip>
+
+## Name and presentation
+
+- **Policy name.** A name for your own reference.
+- **How people see it.** **Recommended** or **Required by your organization**. This is the label the app shows people; every setting applies either way.
+
+## AI models
+
+- **Allowed connections.** The model connections from your [model registry](/karst_fathom/admin/models-and-routing) that computers may send requests to. Only connections in the Anthropic or OpenAI format that your network can reach are offered.
+- **Default model, Anthropic format** and **Default model, OpenAI format.** The model each kind of application uses unless it asks for another. The Anthropic format serves Claude Desktop and Claude Code; the OpenAI format serves Codex.
+- **API keys** (under **Advanced**). **Your organization's keys (recommended)** sends each allowed connection's [provider key](/karst_fathom/admin/keys) to computers, so applications work without setup. **Each person's own sign-in or key** sends no organization key: Claude Code keeps each person's Claude sign-in, Claude Desktop in gateway mode needs each person to paste an Anthropic API key, and Codex does not work.
+
+Claude Desktop in subscription mode uses each person's own Claude plan whatever this setting says. See [Claude Desktop connection](#claude-desktop-connection).
+
+## Sensitive data
+
+Everything in this section is checked on the computer before a request is sent.
+
+### Redaction
+
+Turn on **Redact sensitive data** to remove matches before a request is sent. Each match is replaced with a label, similar to `[REDACTED:PII]`.
+
+Email addresses, phone numbers, and US Social Security numbers are always protected when redaction is on. You can also choose:
+
+- **Credentials and API keys**: API keys, access tokens, and private keys.
+- **Financial information**: payment card numbers and IBANs.
+
+### Keywords and patterns
+
+- **Keywords.** Words and phrases that must never reach an AI model, such as project code names or client names. Enter one per line, or select **Import a list** to load a .txt file (one per line) or a .csv file. Up to 2,000 keywords. Each keyword matches in any letter case, and only as a whole word or phrase.
+- **Your own patterns.** One regular expression per line, for values the built-in categories do not cover, such as matter or account numbers. Matching is case-sensitive. A pattern that is not valid is flagged, and computers skip it.
+- **Try your keywords and patterns.** Paste sample text to see what your keywords and patterns would match. The text stays in your browser.
+
+Keywords and patterns reach the apps as part of the policy, so no app update is needed.
+
+### Classification
+
+Classification finds sensitive content that patterns cannot, using your organization's [training profile](/karst_fathom/admin/training-profiles). It runs on each computer with the on-device model that ships inside Qanapi Fathom, so no text is sent elsewhere to be classified.
+
+1. Turn on **Classify requests**.
+2. Choose the **Training profile**. If none is selected, nothing is classified.
+3. Choose what happens **When something is found**:
+
+| Mode | What happens |
+| :--- | :--- |
+| **Monitor** | Records what was found and sends the request unchanged. |
+| **Encrypt** | Replaces findings with encrypted values only your organization can read. A computer that cannot encrypt redacts instead (on a Mac, encryption needs macOS 26 or later). This is the default when classification is turned on. |
+| **Redact** | Removes findings permanently before the request is sent. |
+| **Block** | Stops the request if anything is found. |
+
+Classification currently works on English text. It does not read images or files.
+
+### In replies
+
+**Show protected values in replies** (on by default) sends sensitive values to the AI model as placeholders, similar to `[EMAIL_1]`. Fathom puts the real values back in the reply the person reads, marks them, and adds a note naming the values the AI model never saw. When this is off, values are redacted or encrypted, and the person sees the placeholder text instead.
+
+### Images and files
+
+Fathom cannot check images and files for sensitive data. Choose what happens when a request includes one:
+
+| Option | What happens |
+| :--- | :--- |
+| **Ask the person** | Fathom asks before sending it. This is the default. |
+| **Send** | Fathom sends it without asking. |
+| **Never send** | Fathom refuses any request that includes one. |
+
+On Windows, Fathom asks only for applications in subscription mode. In gateway mode, a Windows PC refuses the request when the policy says **Ask the person**.
+
+## Routing
+
+**Sensitivity routing** sends conversations that contain sensitive information to a more private model, such as one your organization runs. Turn on **Route sensitive conversations** and add rules. See [models and routing](/karst_fathom/admin/models-and-routing#sensitivity-routing).
+
+## Applications
+
+The desktop AI applications Fathom protects. Set each application to one of three modes:
+
+| Mode | Meaning |
+| :--- | :--- |
+| **Required** | Always protected. People cannot turn protection off. |
+| **Recommended** | People choose in the app. Installed applications are preselected during setup. This is the default. |
+| **Blocked** | Never protected, and people cannot turn protection on. This does not stop the application from running. |
+
+### Claude Desktop connection
+
+For Claude Desktop, choose how Fathom protects it:
+
+- **Subscription mode** (the default). Claude Desktop stays signed in to each person's Claude.ai plan (Pro, Max, Team, or Enterprise). Fathom protects it on the computer, and no organization API key is needed for it.
+- **Gateway mode.** Claude Desktop uses the organization's API key through Fathom's local gateway. Its Claude.ai sign-in is turned off while it is protected.
+
+A computer uses subscription mode only when its version of Fathom supports it; any other computer keeps using gateway mode, so it stays protected. The **Endpoints** page shows which connection each computer uses. What people do in each mode is described in the [Mac](/karst_fathom/mac/ai-applications) and [Windows](/karst_fathom/windows/ai-applications) guides.
+
+## Context library
+
+Lists the datasets that AI applications can search through Fathom. Publish or withdraw a dataset from its page under **Datasets**; changes reach computers right away, without a new policy version. See [library](/karst_fathom/admin/library).
+
+## Receipts
+
+- **Sign receipts on each Mac.** Signs each receipt with a key held in the Mac's Secure Enclave, or the PC's TPM, so anyone can verify later that it came from that computer and was not altered.
+- **Send receipts to the control plane.** Sends receipts to the web console, where they appear under **Endpoints**, **Activity**. When off, receipts stay on each computer.
+- **Keep receipts for.** How many days the web console keeps receipts (90 by default). Older receipts are deleted once a day.
+
+Receipts hold fingerprints of a conversation, never its text. Conversation capture is set per group, not here: see [conversations](/karst_fathom/admin/conversations) and [groups](/karst_fathom/admin/groups).
+
+## Qanapi Fathom app
+
+| Setting | What it does |
+| :--- | :--- |
+| **Installing updates** | **Automatic** (the default) restarts the app with a new release when no AI request is running. **Ask the person** shows a prompt first. A critical release always installs automatically. |
+| **Let people pause protection** | Allows people to pause protection on their computer (on by default). While paused, requests are sent without redaction, classification, or file checks. |
+| **Check for a new policy every** (under **Advanced**) | How soon computers apply a newly published version, in minutes (15 by default). |
+| **Report status every** (under **Advanced**) | How often computers check in, in minutes (5 by default). It decides how quickly a computer shows as online or offline. |
+| **Local port** (under **Advanced**) | Where AI applications on the computer reach Fathom. Change it only if another program already uses this port. |
+
+## Publish a version
+
+Changes are not applied until you publish them. While you have changes, the page shows **Unpublished changes**.
+
+1. Optionally, add a change note: what changed and why.
+2. Select **Publish version** followed by the next version number.
+
+Computers apply the new version at their next policy check. If a setting needs attention, the page marks it and does not publish. If someone else published a version while you were editing, select **Reload the latest policy**; this loads their version and discards your unpublished changes.
+
+**Version history** lists every published version, newest first.

@@ -1,0 +1,151 @@
+---
+title: "Connect Grok Bot"
+sidebarTitle: "Connect"
+description: "Follow the four-step setup guide on the Connection tab to link your Cursor team, Grok Bot computers, and the inference hook to Qanapi Fathom."
+---
+
+<Note>
+  Grok Bot protection is a beta that Qanapi turns on for selected organizations. Contact your Qanapi representative to turn it on.
+</Note>
+
+Setting up Grok Bot protection takes four steps, all on one page of the web console. Keep that page open beside the Cursor dashboard: each step ticks itself off once Qanapi Fathom sees it working, and the next step opens without a reload.
+
+## Before you start
+
+- You need to be an owner or admin in your Qanapi Fathom organization.
+- You need to be a Cursor team administrator for a Cursor Enterprise team that uses Grok Bot.
+- In the web console, open **Advanced**, **Grok Bot**, select **Settings**, and open the **Connection** tab. The **Set up Grok Bot** guide is at the top.
+
+## Step 1: Connect your Cursor team
+
+Giving Fathom a Cursor Admin API key lets it do most of the setup for you:
+
+- **Map team members:** shows which member of your Cursor team made each request, by name and email, and links each Grok Bot computer to its member where it can.
+- **Push the setup script:** adds the Qanapi Fathom setup script to Grok Bot, so you do not paste it. The script holds no secret.
+- **Allow the collector on the network:** adds what the collector needs to Grok Bot's network allowlist, when your team uses one.
+
+<Steps>
+  <Step title="Create a Team API key">
+    Create a Team API key on the API Keys page of the Cursor dashboard, with the `admin:*` scope. The Grok Bot Admin API must be on for the team. The guide links to the page.
+  </Step>
+  <Step title="Add an Organization API key (optional)">
+    An Organization API key lets Fathom match every computer to its member directly and rebuild computers so the setup runs at once. A Cursor organization administrator creates it with the `admin:*` scope. It exists only when Cursor has linked your team to an organization; if you cannot find it, ask your Cursor account team. Without it, Fathom links computers to members through Cursor's audit log where it can, on a best-effort basis.
+  </Step>
+  <Step title="Connect">
+    Paste the **Team API key**, and the **Organization API key** if you have one, then select **Connect**.
+  </Step>
+</Steps>
+
+The step shows each setup task as done, not needed, or failed. If a task failed, fix what it says, then select **Run setup again** under **Cursor connection**.
+
+Fathom stores the keys encrypted and never shows them again. It stores each member's name and email so you can see whose computers and requests are whose.
+
+<Tip>
+  Cannot use an Admin API key? Add the setup script by hand on the **Computers** tab (see [Set up computers without a team connection](#set-up-computers-without-a-team-connection)), then continue with step 2.
+</Tip>
+
+## Step 2: Give Grok Bot computers the heartbeat secret
+
+Grok Bot computers prove who they are with a heartbeat secret that you keep in Cursor's Team Secrets. Fathom never writes this secret into the setup script.
+
+<Steps>
+  <Step title="Create the heartbeat secret">
+    Select **Create heartbeat secret**. Copy the secret at once: Fathom shows it only once.
+  </Step>
+  <Step title="Add it to Cursor as a Team Secret">
+    Open the Grok Bot page in the Cursor dashboard, find Team Secrets, and add a secret with the name shown under **Team Secret name** and the value you copied.
+  </Step>
+  <Step title="Turn on Allow Sudo">
+    On the same page, turn on **Allow Sudo** on Bot Computers. The security tools and the collector run as root.
+  </Step>
+  <Step title="Restart a Bot computer">
+    Restart any Bot computer. Computers also pick up the setup on their own when they next start, or about once a day. With an Organization API key, you can select **Rebuild computers** instead.
+  </Step>
+</Steps>
+
+The step ticks itself off when a computer checks in with the current secret, usually within a minute of it starting.
+
+<Warning>
+  **Replace heartbeat secret** shows a new secret once. Computers stop checking in until you update the Team Secret in Cursor with the new value.
+</Warning>
+
+## Step 3: Connect the inference hook
+
+The inference hook is how Grok Bot asks Fathom about each request before the model sees it.
+
+<Steps>
+  <Step title="Add the hook in Cursor">
+    On the Grok Bot page in the Cursor dashboard, under **Security & Compliance**, open **Inference Hooks**. Add a hook with the **Endpoint URL** shown in the guide, and save it.
+  </Step>
+  <Step title="Paste the signing secret">
+    Grok Bot shows a signing secret once, right after you save the hook. It starts with `whsec_`. Paste it into **Signing secret** in the guide and select **Save secret**.
+  </Step>
+  <Step title="Run Test Connection">
+    On the same Inference Hooks page in Cursor, run **Test Connection**. The test appears in the dashboard's decisions as a connection test.
+  </Step>
+</Steps>
+
+The step ticks itself off as soon as the first request arrives. Until the signing secret is saved, Fathom refuses every request from Grok Bot.
+
+When you rotate the signing secret in Grok Bot, paste the new one here. The old secret keeps working for 10 minutes, so requests are not refused while you switch.
+
+## Step 4: Turn on protection
+
+<Steps>
+  <Step title="Choose what Fathom refuses">
+    Select **Open Answers** and choose the kinds of values to check and what happens when they are found. See [Answers](/karst_fathom/grok-bot/dashboard#answers).
+  </Step>
+  <Step title="Turn on Enforce Verdicts in Cursor">
+    New hooks start in Shadow Mode: Grok Bot records denials but lets every request through. On **Inference Hooks**, turn on **Enforce Verdicts** and choose what happens when Fathom cannot answer: **Block the Request** refuses the request, and **Allow the Request** lets it through.
+  </Step>
+</Steps>
+
+Fathom reads Grok Bot's hook settings from Cursor's audit log every 15 minutes, so this step can take that long to tick itself off. Without a connected Cursor team, Fathom cannot see this setting and the step does not tick itself off.
+
+When all four steps are done, the guide shows **Grok Bot is set up** and folds into one line. Select **Show setup steps** to open it again. You can change any setting at any time.
+
+<Tip>
+  Before turning on Enforce Verdicts, consider watching the dashboard for a few days while Grok Bot stays in Shadow Mode. You can see what Fathom would deny, and let single kinds of values through, before anyone is blocked.
+</Tip>
+
+## Manage the Cursor connection
+
+Below the guide, **Cursor connection** shows when the team was connected, when members were last read (every hour), when the setup script was pushed, and whether an Organization API key is saved.
+
+| Action | What it does |
+| :--- | :--- |
+| **Run setup again** | Retries the setup tasks, for example after you fix a failed task. |
+| **Rebuild computers** | Available with an Organization API key. Cursor replaces each mapped member's computer with a new one on the latest image, which runs the setup script at once. Bots, files, and logins carry over, but work running on a computer is interrupted. |
+| **Disconnect** | Deletes the Cursor keys and the member list. You can also remove the Qanapi Fathom setup script from Grok Bot, so computers stop installing the collector. The inference hook keeps working until you remove it in the Cursor dashboard. |
+
+The **Members** tab lists each member of your Cursor team and their computer, read from Cursor every hour.
+
+## Set up computers without a team connection
+
+If you do not connect your Cursor team, add the setup script by hand on the **Computers** tab:
+
+<Steps>
+  <Step title="Create the heartbeat secret">
+    Create the heartbeat secret and save it in Grok Bot's Team Secrets under the name shown.
+  </Step>
+  <Step title="Allow sudo">
+    In Grok Bot, turn on **Allow Sudo** on Bot Computers.
+  </Step>
+  <Step title="Add the loader">
+    Add the loader shown on the page as a Team Setup Script, replacing any Qanapi script you added before. Paste it once: updates arrive signed by Qanapi, and computers apply them when they start and about once a day.
+  </Step>
+  <Step title="Restart a Bot computer">
+    The computer checks in within a minute, and its first findings arrive a few minutes later.
+  </Step>
+</Steps>
+
+If you connect your Cursor team later, Fathom pushes the script for you. Remove the copy you pasted by hand so the setup does not run twice.
+
+### What the computers must reach
+
+If Grok Bot's network policy uses an allowlist, the computers must be able to reach `qanapi.ai`, `github.com` and its download hosts (for osquery and Trivy), `download.falco.org`, and `mirror.gcr.io` (for Trivy's vulnerability database). A connected Cursor team adds these for you. Trivy also needs about 3 GB of free disk, and Falco needs a kernel with BTF type information; the collector reports when either is missing.
+
+## Related pages
+
+- [Grok Bot protection overview](/karst_fathom/grok-bot/overview)
+- [The Grok Bot dashboard and settings](/karst_fathom/grok-bot/dashboard)

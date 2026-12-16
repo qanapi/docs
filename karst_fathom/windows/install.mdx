@@ -1,0 +1,94 @@
+---
+title: "Install Qanapi Fathom for Windows"
+sidebarTitle: "Install and sign in"
+description: "Download Qanapi Fathom for Windows, sign in with your work account, and enroll your PC in your organization."
+---
+
+Qanapi Fathom for Windows protects what you send to AI applications from your PC. It runs in the notification area and checks each AI request against your organization's policy before the request leaves your PC. This page explains how to install the app, sign in, and enroll your PC in your organization.
+
+## Requirements
+
+| Item | Requirement |
+| :--- | :--- |
+| Windows | Windows 10 or Windows 11, on an x64 (Intel or AMD) or ARM64 PC. |
+| Permissions | No administrator rights. The app installs for your Windows user account only. |
+| Claude Desktop | To protect Claude Desktop, the PC also needs the Virtual Machine Platform Windows feature and Git for Windows. Fathom tells you if either is missing. |
+| Account | A Qanapi Fathom account in your organization. If you do not have one, ask your administrator to invite you. |
+
+## Download the installer
+
+Sign in to the web console at [https://qanapi.ai](https://qanapi.ai) and open **Endpoints**. Select the button for your PC:
+
+- **Get it for Windows (x64)** for most PCs, with an Intel or AMD processor.
+- **Get it for Windows (ARM64)** for Copilot+ PCs and other PCs with a Snapdragon processor.
+
+You can also use the **Windows** menu in the **Download Fathom** box at the bottom of the sidebar.
+
+## Run the installer
+
+The Windows installer is not code signed yet. Because of this, Microsoft Defender SmartScreen shows a warning the first time you run it. The warning does not mean that a problem was found in the file; SmartScreen shows it for installers that do not carry a code signature.
+
+<Steps>
+  <Step title="Run the installer">
+    Open the installer you downloaded. Its file name ends in `Setup.exe`.
+  </Step>
+  <Step title="Allow it to run">
+    Windows shows "Windows protected your PC". Select **More info**, then **Run anyway**.
+  </Step>
+  <Step title="Let setup finish">
+    Setup installs Qanapi Fathom for your Windows user account, adds a shortcut, and starts the app.
+  </Step>
+</Steps>
+
+<Note>
+  Run only an installer that you downloaded from the web console at https://qanapi.ai. If **Run anyway** does not appear, your organization's Windows settings may block installers that are not signed. Contact your administrator.
+</Note>
+
+## Sign in and enroll
+
+Enrolling connects your PC to your organization, so that Fathom can apply your organization's policy. Fathom creates a signing key for your PC, in the PC's TPM when it has one, and uses it to sign a receipt for each AI exchange.
+
+<Steps>
+  <Step title="Start sign-in">
+    The window shows **Protect your AI applications**, with the **Control plane address** already filled in. Select **Sign in with browser**.
+  </Step>
+  <Step title="Sign in in your browser">
+    Sign in with Google, with your email address and password, or with your organization's single sign-on when your organization uses it. When you are done, the browser says "You can close this window and return to Qanapi Fathom."
+  </Step>
+  <Step title="Enroll this PC">
+    The window changes to **Enroll this PC**. Choose your organization from the **Organization** list, then select **Enroll this PC**.
+  </Step>
+  <Step title="Check your AI applications">
+    Fathom turns on **Start Qanapi Fathom when I sign in to Windows** and sets up the AI applications your organization names. See [AI applications on Windows](/karst_fathom/windows/ai-applications).
+  </Step>
+</Steps>
+
+<Note>
+  Change the **Control plane address** only when your administrator gives you a different address.
+</Note>
+
+## The conversation capture notice
+
+Your organization may record your conversations with AI models so that authorized people can review them. When it does, Fathom shows a window that says "Your organization records your conversations with AI models" and explains who is recorded, what is kept, and for how long.
+
+- Select **Acknowledge** to continue. AI requests then flow normally.
+- Select **Not now** to decide later. Your AI requests stay paused, and a **Review the notice** banner stays in the window until you acknowledge.
+
+Recorded conversations are encrypted under your organization's own keys, and every time someone opens one, the read is logged. For details, see [Conversations](/karst_fathom/admin/conversations).
+
+## One organization per PC
+
+Each PC is enrolled in one organization at a time. To change organizations, open **Settings**, select **Sign out**, then sign in again and choose the other organization. **Sign out and remove this PC**, also in **Settings**, signs you out and removes the PC from your organization.
+
+If you are not a member of any organization yet, Fathom asks you to join one in the browser. Ask your administrator to invite you, then select **Check again**.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="AI applications" icon="grid-2" href="/karst_fathom/windows/ai-applications">
+    See which AI applications Fathom protects on your PC.
+  </Card>
+  <Card title="Everyday use" icon="shield-check" href="/karst_fathom/windows/everyday-use">
+    Read the notification area status, notes in AI replies, and notifications.
+  </Card>
+</CardGroup>

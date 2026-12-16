@@ -1,0 +1,125 @@
+---
+title: "Single sign-on and directory sync"
+sidebarTitle: "Single sign-on"
+description: "Connect your identity provider over OpenID Connect or SAML 2.0, require it for your domains, and sync people and groups with SCIM."
+---
+
+Connect your organization's own identity provider so people sign in to Qanapi Fathom the way they sign in everywhere else at work. Any provider that supports OpenID Connect or SAML 2.0 works, such as Microsoft Entra ID, Okta, Ping, or Google Workspace. Directory sync (SCIM 2.0) then adds, updates, and suspends members automatically.
+
+Owners and admins manage both under **Settings**, **Single sign-on** and **Settings**, **Directory sync**.
+
+<Note>
+  Verify your domain first. A provider or directory can act only for email addresses on domains your organization has verified. See [domains](/karst_fathom/admin/domains).
+</Note>
+
+## Set up single sign-on
+
+<Steps>
+  <Step title="Add the provider">
+    Open **Settings**, **Single sign-on**. Enter a **Name**, choose the **Protocol** (**OpenID Connect** or **SAML 2.0**), and select **Add provider**. A provider card appears, marked **Not tested**.
+  </Step>
+  <Step title="Give your identity provider the Qanapi values">
+    Copy the values on the provider card into your identity provider's console. Each has a copy button.
+
+    - **OpenID Connect:** the **Redirect URI**.
+    - **SAML 2.0:** the **Entity ID (audience)**, the **Assertion consumer service URL** (also called the reply URL), and the **Service provider metadata** address. The metadata also carries the signing and encryption certificate, if your provider needs it.
+  </Step>
+  <Step title="Give Fathom your provider's values">
+    - **OpenID Connect:** enter the **Issuer**, **Client ID**, and **Client secret**. Fathom reads the rest from the issuer's discovery document. The issuer must be a public HTTPS address. You can also adjust **Scopes**, the **Email claim**, and **Client authentication**.
+    - **SAML 2.0:** select **Import metadata** and enter the **Metadata URL**, or paste the metadata XML. Alternatively, select **Enter settings by hand** and enter the **Identity provider entity ID**, the **Sign-on URL (HTTP-Redirect)**, the **Email attribute**, and the **Signing certificates**. Optional settings are **Sign authentication requests** and **Require encrypted assertions**.
+
+    Select **Save**.
+  </Step>
+  <Step title="Run a test sign-in">
+    Select **Test sign-in**. Your browser goes to the provider and back, and the page shows what the provider returned: the email address and every claim or attribute. A test signs nobody in. When it succeeds, the card shows **Test passed**.
+
+    Changing where sign-in goes (for example the issuer, client, entity ID, sign-on URL, or certificates) clears the test, so run it again.
+  </Step>
+  <Step title="Turn the provider on">
+    Select **Turn on**. If something is still missing, the card lists what is needed first.
+  </Step>
+  <Step title="Route your domain to the provider">
+    Open **Settings**, **Domains**. For each verified domain, choose the provider under **Single sign-on**. People on that domain now see **Continue with** followed by the provider's name on the sign-in page.
+  </Step>
+  <Step title="Require it (optional)">
+    On the same page, turn on **Require single sign-on** for the domain to make the provider the only way in. This is refused until the provider is on and has passed a test.
+  </Step>
+</Steps>
+
+### Provider console tips
+
+Consoles change over time, so follow your provider's current documentation. As a starting point:
+
+| Provider | Where to start |
+| :--- | :--- |
+| Microsoft Entra ID, OpenID Connect | **App registrations**, **New registration**, with a Web redirect URI set to the Fathom **Redirect URI**. Add a client secret. Entra ID does not always send an email claim: add it as an optional claim, or set the Fathom **Email claim** to `preferred_username`. |
+| Microsoft Entra ID, SAML | **Enterprise applications**, **New application**, **Create your own application** (non-gallery), then **Single sign-on**, **SAML**. Set the Identifier to the Fathom **Entity ID** and the Reply URL to the **Assertion consumer service URL**. Import the App Federation Metadata Url into Fathom. |
+| Okta, OpenID Connect | **Applications**, **Create App Integration**, **OIDC**, **Web Application**, with the sign-in redirect URI set to the Fathom **Redirect URI**. |
+| Okta, SAML | **Create App Integration**, **SAML 2.0**. Set the Single sign-on URL to the **Assertion consumer service URL**, the Audience URI to the **Entity ID**, and the Name ID format to EmailAddress. Import the metadata URL into Fathom. |
+
+## What people see
+
+- On the sign-in page, once a person types an email address on a routed domain, the page offers **Continue with** followed by the provider's name. When the domain requires single sign-on, the password form is hidden.
+- **Continue with single sign-on**, below the sign-in form, opens a page that asks only for the **Work email address** and then goes to that organization's provider.
+- The Mac and Windows apps open the same sign-in page in the browser, so people sign in to the apps through your provider too.
+- New people get an account and join with the domain's default role on their first sign-in. To stop this, for example when directory sync adds people instead, turn off **Add new people on first sign-in** on the provider.
+- People without a password confirm sensitive actions by signing in to the provider again.
+- Two-factor authentication that a person turned on for their Fathom account still applies.
+
+## When single sign-on is required
+
+| Who | Password | Google | Your provider |
+| :--- | :--- | :--- | :--- |
+| Organization owners | Allowed, as an emergency path (**Organization owner? Use your password**). Every use is recorded in the audit log. | Refused | Allowed |
+| Everyone else on the domain | Refused | Refused | Allowed |
+
+Password reset links go only to owners. Turning the provider off, or removing it, returns its domains to every sign-in method, so a broken provider never locks people out.
+
+## Directory sync
+
+Directory sync connects your directory over SCIM 2.0, so joining, leaving, and team changes reach Fathom without anyone editing the Members page.
+
+<Steps>
+  <Step title="Create a token">
+    Open **Settings**, **Directory sync**. Enter a **Name**, choose the **Role for new people** (**Member** or **Admin**; never Owner), and select **Create token**.
+
+    <Warning>
+      Copy the token at once. It is shown only once.
+    </Warning>
+  </Step>
+  <Step title="Add Fathom to your directory">
+    In your directory, add Qanapi as a SCIM 2.0 application. Use the **SCIM base URL** shown on the page and the token as a bearer token.
+
+    - **Microsoft Entra ID:** in the enterprise application, open **Provisioning** and choose **Automatic**. Set the Tenant URL to the **SCIM base URL** and the Secret token to the token.
+    - **Okta:** in the app integration, on **General**, enable SCIM provisioning. Set the base URL to the **SCIM base URL**, the unique identifier to `userName`, and authentication to HTTP Header (Bearer).
+  </Step>
+  <Step title="Assign people and groups">
+    Assign people and groups to the application in your directory. They appear under **People** and **Directory groups** on the Directory sync page.
+  </Step>
+</Steps>
+
+### What the directory controls
+
+| In your directory | In Fathom |
+| :--- | :--- |
+| Assign a person | An account is created if needed, and the person joins with the token's role. Existing members keep their role. |
+| Change a name or work address | The account follows, when both addresses are on your verified domains. |
+| Deactivate a person | Their membership in this organization is suspended: their role and groups are removed and kept for reactivation, and their enrolled computers are revoked. When your organization verified the person's email domain, all of their sessions end. Their other organizations are not affected. |
+| Reactivate a person | Their membership, role, and groups come back. |
+| Delete a person | Their membership is removed, as when an administrator removes a member. The account remains. |
+| Push a group | The group becomes a Fathom [access group](/karst_fathom/admin/groups), marked as managed by your directory. Its name and members change only through the directory. |
+
+The directory never grants a role: owners and admins are always made in Fathom. It cannot suspend or remove the organization's only owner, and groups created by hand in Fathom stay out of its reach.
+
+To stop a directory, select **Revoke** on its token. The directory stops syncing until you give it a new token; the people and groups it created stay as they are.
+
+## Activity log
+
+Sign-ins through the provider, failed sign-ins with their reason, owner emergency sign-ins, provider changes and tests, domain changes, and every directory change are recorded in the organization's audit log.
+
+## Not supported
+
+- Sign-in started from the identity provider's own app tile (IdP-initiated SAML).
+- Single logout.
+- Assigning roles from directory groups.
+- OpenID Connect providers on private networks. The issuer must be reachable from the internet.

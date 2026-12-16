@@ -1,0 +1,185 @@
+---
+title: "The Grok Bot dashboard and settings"
+sidebarTitle: "Dashboard and settings"
+description: "Review Grok Bot requests and decisions, computers and findings, and tools and connected apps, and choose what Qanapi Fathom refuses."
+---
+
+<Note>
+  Grok Bot protection is a beta that Qanapi turns on for selected organizations. Contact your Qanapi representative to turn it on.
+</Note>
+
+The Grok Bot dashboard shows what Qanapi Fathom decided for your team's Grok Bots, the computers they work on, and the tools and connected apps they used. Open **Advanced**, **Grok Bot** in the web console. Everyone in the organization can view the dashboard; owners and admins change settings, trust or block apps and tools, and manage findings.
+
+Only the kinds of values found are kept, never the conversation, and each decision is signed.
+
+## The top of the dashboard
+
+The header shows whether Grok Bot is connected and when the last request arrived, and whether Fathom **Denies prompts with sensitive values** or **Monitors only**. The **Findings**, **Computers**, and **Settings** buttons open those pages.
+
+Until setup is complete, **Finish setting up Grok Bot** lists what is left, and each step opens its settings. See [Connect Grok Bot](/karst_fathom/grok-bot/connect).
+
+### Protection health
+
+**Protection health** comes from Grok Bot's own audit log, which Fathom reads every 15 minutes when your Cursor team is connected. It shows:
+
+- The **Grok Bot mode**: Shadow (records denies, blocks nothing), or enforcing, with what happens when the check fails.
+- Whether tool calls are checked, and what share of requests Grok Bot inspects.
+- Denies that Grok Bot enforced and denies it did not enforce.
+- Requests that went through or were blocked because the check failed, and circuit breaker trips (Grok Bot stops asking after repeated failures).
+
+A warning appears for each gap, such as Shadow Mode, tool calls not checked, or an audit log that could not be read.
+
+### Totals for the last 24 hours
+
+| Tile | What it counts |
+| :--- | :--- |
+| **Requests, 24 hours** | Every model call Grok Bot checked. |
+| **Denied, 24 hours** | Denied requests, split into new denials and repeats of a blocked message. Grok Bot sends a blocked message again with every request until the person removes it, so one message can cause many denials. |
+| **Sensitive values, 24 hours** | Sensitive values found, and the kind found most often. |
+| **Open findings** | Open security findings on Grok Bot computers, by severity. |
+
+A chart shows allowed and denied requests by hour, in your time zone, and **What was found** lists the kinds of sensitive values found.
+
+## Requests and decisions
+
+The **Activity** card has two tabs:
+
+- **Conversations** lists the most recently active conversations, with the last request, the **Member**, the number of **Requests**, and how many were **Denied**. Select **View** to open one.
+- **Decisions** lists each request with its **Time**, the **Answer**, what was **Found in the prompt**, what was found **In replies and tools**, and how long Fathom **Took**. Select **Flow** to see the request in its conversation.
+
+A conversation page shows each request Grok Bot sent in that conversation, and what Fathom answered, 50 requests at a time with **Earliest**, **Earlier**, **Later**, and **Latest**. Select a request to see its details:
+
+| Detail | Meaning |
+| :--- | :--- |
+| **Answer** | Allowed or denied. A test from Test Connection shows as **Connection test**. |
+| **Grok Bot showed the person** | The reason the person saw, which names the kinds of values to remove, never the values. |
+| **Enforced by Grok Bot** | Whether Grok Bot acted on the denial. A denial in Shadow Mode shows **Not enforced**. |
+| **Repeat** | The request repeated a message that was already denied. |
+| **Found in what the person wrote** | The kinds of values that decided the answer. |
+| **Tool call sent to** | Where a denied tool call was going. |
+| **Your model** | What your own Classification Agent checked, if you chose one. |
+| **Instructions aimed at the AI** | Tools whose results held instructions planted for the AI. |
+| **Trusted destination** | The trusted destination a tool call went to, if any. |
+| **Recorded in replies and tools** | Values found in earlier replies, tool calls, and tool results. These never deny. |
+
+With **Keep conversation outlines** on (see [Answers](#answers)), the conversation page also shows each message's role, block types, tool names, and sizes, never the text.
+
+### Models
+
+**Models** lists the model Grok Bot named in each request over the last 30 days, with requests, denials, and when each was last used. Grok Bot reports only the model's name, not the provider or region that serves it. A model from another company is flagged, because those prompts may have been processed outside xAI.
+
+## Tools and connected apps
+
+**Tools and connected apps** shows every tool call your Grok Bots made in the last 30 days, each counted once, with the connected apps (MCP servers) they reached and where Grok Bot says the data went. Only names, hosts, and kinds of values are kept, never what a call sent. Totals show **Tool calls**, **Connected apps**, **Calls with sensitive values**, and **High risk** apps and tools.
+
+| Tab | What it shows |
+| :--- | :--- |
+| **Access map** | One subject in the middle (everyone, a member, or an app or tool) and the apps or members around it, riskiest first. Search for a member, open a card to see its latest calls, and select **Focus** to move it to the middle. |
+| **Flow** | How calls flow from members to apps and tools to where the data goes. The part of each flow that carried sensitive values is highlighted. |
+| **Apps and tools** | Each app or tool with its status, calls and trend, members, calls with sensitive values, and risk. Filter by **All**, **Connected apps**, or built-in tools, and sort by **Riskiest first** or **Busiest first**. |
+| **Risk map** | Use plotted against risk. Start with the top right. |
+
+Each app or tool has a status:
+
+| Status | Meaning |
+| :--- | :--- |
+| **Trusted** | Sensitive values sent to it are recorded, not denied. |
+| **Blocked** | Grok Bot is told to refuse every call to it. |
+| **Unverified** | Grok Bot could not verify the server it calls, so it may not be who it claims to be. |
+| **Not reviewed** | Neither trusted nor blocked yet. |
+| **Built in** | A tool of Grok Bot itself, run on the Bot computer or in its browser. |
+
+Risk is **High**, **Medium**, or **Low**, and hovering it lists the reasons: for example sensitive values sent, an unverified server, instructions planted in its results, what the tool can do (such as run commands), or first use in the last week.
+
+Owners and admins can act from a row's menu: **Trust: record sensitive values, do not deny**, **Block every call to it**, or **Clear trust or block**. These change the same lists as [Tool rules](#tool-rules).
+
+## Computers and findings
+
+The **Computers** card shows each Grok Bot computer that has checked in, with its status, memory, disk, load, and open findings. **Latest findings** shows the most severe open findings. Reports are periodic, not live.
+
+### Computers page
+
+Select **Computers** (or **View all**) to list every computer:
+
+| Status | Meaning |
+| :--- | :--- |
+| **Online** | Reported in the last 15 minutes. |
+| **Stale** | Reported within the last 24 hours. |
+| **Offline** | Last reported more than 24 hours ago. |
+
+Select a computer to see its **Specs** (processor, cores, memory, disk, uptime, the user it runs as, whether sudo works without a password, and the collector), **Current resources**, **Security** findings, the busiest **Processes** (secret values in command lines are removed before they are kept), **Listening ports** and the process that owns each, and **Recent history**.
+
+### Security findings
+
+Select **Findings** to see what the Grok Bot computers report about threats, vulnerabilities, and exposure, from osquery, Trivy, and Falco. Filter by **Status** (open, acknowledged, resolved, or all), **Source**, and **Computer**. Owners and admins can **Acknowledge** or **Resolve** an open finding. Findings clear when their source reports them gone. A computer without osquery, Trivy, or Falco reports that as a finding.
+
+## Settings
+
+Select **Settings** on the dashboard. The tabs are **Connection** (the setup guide, see [Connect Grok Bot](/karst_fathom/grok-bot/connect)), **Answers**, **Tool rules**, **Computers**, and **Members**. Owners and admins can change them, and changes are recorded in the audit log.
+
+### Answers
+
+**Answers** decides how Fathom answers Grok Bot. Values in what the person wrote or attached decide the answer; values in earlier replies and tool results are recorded but never deny.
+
+| Setting | Choices |
+| :--- | :--- |
+| **When sensitive values are found** | **Deny**: Grok Bot shows the person which kinds of values to remove. **Monitor**: allow the request and record what was found. |
+| **Instructions hidden in tool results** | **Record** (start here): allow the request and record which tool returned the instructions. **Deny**: stop the model call that would read them; the person chooses **Edit** or **Reset**. **Off**: do not check tool results for instructions. Pages about prompt injection can look the same, so watch what **Record** finds before choosing **Deny**. |
+| **Kinds of values to check** | Tick each category, then untick single kinds to let their values through, such as email addresses when people share them with Grok Bot as part of their work. |
+| **Training profile** | Its sensitive examples, such as project names, are matched exactly. See [Training profiles](/karst_fathom/admin/training-profiles). |
+| **Your model (optional)** | A Classification Agent that also checks each request, finding names, addresses, and anything your training profile describes. The text goes to that agent's model, so choose one your organization runs itself or trusts with it. Each message is checked once; what the time limit does not reach is decided by the patterns. |
+| **Time limit for your model** | How long Fathom waits for your model. Keep it at least a second under Grok Bot's own timeout. |
+| **Added to the reason Grok Bot shows** | Optional text, up to 200 characters, such as "Questions? Contact the security team." |
+| **Keep conversation outlines** | Keeps each message's role, block types, tool names, attachment types and sizes, character counts, and where each kind of value was found, for the conversation view. Never the text. Off by default, because tool names and sizes say something about what people were doing. |
+
+The kinds of values are:
+
+| Category | Kinds |
+| :--- | :--- |
+| **Personal information** | Email addresses, Social Security numbers, phone numbers |
+| **Secrets** | API keys, AWS keys, GitHub tokens, Slack tokens, access tokens (JWT), private keys |
+| **Financial** | Payment card numbers (network and checksum verified), IBANs (checksum verified) |
+| **Health** | Medical record numbers |
+
+### Tool rules
+
+Grok Bot sends each tool call to Fathom before it runs. A rule that matches the call refuses it there, outside the Bot computer, so the Bot cannot switch the rule off. Rules refuse a call; they never change it. With **Monitor** selected under **Answers**, a match is recorded and the call still runs.
+
+**Rules Qanapi maintains** are off until you turn them on:
+
+| Rule | What it refuses |
+| :--- | :--- |
+| **Secret files** | Reading password hashes, SSH private keys, or cloud and registry credentials. |
+| **Download and run** | Running a downloaded script directly, for example by piping the output of `curl` into a shell. |
+| **Destructive commands** | Deleting the whole file system or home folder, formatting, or writing directly to a disk. |
+| **Tampering with monitoring** | Stopping or removing Falco or the Qanapi collector on the Bot computer. |
+| **Unverified tool servers** | Calling a connected tool whose server Grok Bot could not verify. |
+
+Under **Your rules**, select **Add rule** to add up to 20 rules of your own. Each has a name, shown to the person when it refuses a call, and a pattern: a regular expression matched without regard to case against the tool call's input as JSON text.
+
+**Trusted destinations** lists destinations where sensitive values in a tool call are recorded instead of denied, such as your own CRM's connector. Enter one per line: a host name (its subdomains match too), a tool set's name as Grok Bot reports it, or a connected app's name. The Bot computer's own tools, such as its shell, are never trusted.
+
+**Blocked apps and tools** lists apps and tools whose every call is denied, whatever it sends. Enter one per line: a connected app's name, a tool's name such as `browser_run_code`, or a host name. An entry on both lists is blocked.
+
+Select **Save tool rules** to apply your changes.
+
+### Computers
+
+The **Computers** tab holds the heartbeat secret, the **Security collector** loader for teams that add it by hand, and the collection settings:
+
+| Setting | Default | Range |
+| :--- | :--- | :--- |
+| **Collect snapshots and findings** | On | When off, computers stop sending reports after their next one, and only check in. |
+| **Snapshot every (minutes)** | 5 | 1 to 60 |
+| **Findings every (minutes)** | 60 | 15 to 1,440 |
+
+Select **Save collection settings** to apply them. The collector sends each computer's specs, processes, listening ports, and security findings, never conversations, file contents, or shell history.
+
+### Members
+
+The **Members** tab lists each member of your connected Cursor team and their computer, read from Cursor every hour.
+
+## Related pages
+
+- [Grok Bot protection overview](/karst_fathom/grok-bot/overview)
+- [Connect Grok Bot](/karst_fathom/grok-bot/connect)

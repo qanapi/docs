@@ -1,0 +1,149 @@
+---
+title: "Conversation capture and tags"
+sidebarTitle: "Conversations"
+description: "Choose whose AI conversations are captured, read them with every read logged, and tag, filter, and get alerts on conversations by topic."
+---
+
+Conversation capture keeps the content of AI conversations made through Qanapi Fathom, encrypted under your organization's keys, so that authorized people can review them in the web console. Capture is on by default. Every person is told before capture starts, and every captured conversation someone opens is recorded in the audit log.
+
+<Note>
+  Your organization is responsible for its own employee notice and consent obligations in its jurisdictions. Review them before you change who is captured.
+</Note>
+
+## Who can do what
+
+| Task | Owner | Admin | Member |
+| :--- | :--- | :--- | :--- |
+| Choose who is captured and at what level | Yes | Yes | No |
+| Set how long captured content is kept | Yes | Yes | No |
+| Manage conversation tags and their alerts | Yes | Yes | No |
+| See insights, list captured conversations, and read them | Yes | No | No |
+| Add or remove a tag on a conversation | Yes | No | No |
+| Delete a conversation's captured content | Yes | No | No |
+| Receive tag alerts | Yes | No | No |
+
+Admins can manage capture but cannot read captured content. Members never see captured conversations, including their own.
+
+## What is captured
+
+Capture has three levels:
+
+| Level | What is stored |
+| :--- | :--- |
+| **Off** | Nothing beyond signed receipts and hashes. |
+| **Sent** | What was sent to the model, after redaction and encryption, and the response. |
+| **Sent and original** | Also the original text, before redaction and encryption. |
+
+Attachments are recorded by name, size, and hash only.
+
+## Who is captured
+
+Capture is set per group. Every organization has an **Everyone** group that holds all of its members and captures them at the **Sent and original** level by default. You can change that rule, turn it off, or set a different level for other groups. A person in several groups is captured at the most detailed level among them. A person in no capturing group is not captured. See [Groups](/karst_fathom/admin/groups).
+
+Open **Activity**, **Conversations**. **Who is captured** lists each group and gateway rule with its level and who last set it.
+
+<Steps>
+  <Step title="Open the rule">
+    Under **Who is captured**, select **Change** on a group. You can also open the group under **Settings**, **Groups** and select **Change** under **Conversation capture**.
+  </Step>
+  <Step title="Choose the level">
+    Under **Level**, choose **Off**, **Sent**, or **Sent and original**.
+  </Step>
+  <Step title="Confirm a change that widens capture">
+    When the change turns capture on or makes it more detailed, the dialog says who is affected. Type the group's name to confirm, then select **Turn on capture**. The other owners and admins of your organization are emailed about the change.
+  </Step>
+  <Step title="Or turn capture off">
+    When you turn capture off, you can tick **Also delete the conversations already captured**. Their keys are destroyed, so they cannot be recovered. Conversations of people still captured through another group are kept, and signed receipts remain. Select **Turn off capture**.
+  </Step>
+</Steps>
+
+Changes reach each computer at its next configuration refresh. Network gateways for servers have their own capture rule, set on each gateway.
+
+## What people see
+
+Each person must acknowledge a notice in the Mac or Windows app before capture starts. The notice names your organization, the groups that cause capture, the level, and how long content is kept. Until the person acknowledges it, Fathom pauses their AI requests, so nothing is sent uncaptured and nothing is captured without notice. While capture applies, the app shows a lasting indicator that cannot be dismissed.
+
+The desktop apps never show captured conversations. A Mac that cannot encrypt (macOS earlier than 26) pauses AI requests while capture applies to its user.
+
+## How captured content is protected
+
+- Each conversation gets its own encryption key, wrapped to your organization key. See [Provider keys and organization keys](/karst_fathom/admin/keys).
+- The desktop apps can encrypt captured content but cannot decrypt it.
+- Content is decrypted only when an owner opens a conversation. Insights are built from metadata and the labels of protected values, so producing them decrypts nothing.
+
+## Keep captured content for
+
+Under **Keep captured content for**, choose 30, 90, 180, or 365 days. The default is 90 days. Older content is deleted daily and its keys are destroyed, so copies in backups become unreadable. Signed receipts remain. Shortening the period asks you to confirm, because content older than the new period is deleted at the next daily cleanup.
+
+## Read captured conversations
+
+Owners see insights for the last 30 days at the top of **Conversations**: totals for conversations, captured turns, and people; captured turns per day; and the top **Applications**, **Models**, **People**, and **Sensitive data found**.
+
+**Captured conversations** lists conversations newest first. Filter by **Person**, **Group**, **Source**, **Application**, **Tag**, and a **From** and **To** date. Each row shows the person, source, level, tags, turns, and last turn. Select **Open** to read one.
+
+<Warning>
+  Opening a conversation is recorded in the audit log with your name and the time.
+</Warning>
+
+On an opened conversation, each turn shows what was **Sent to the model**, the **Original, before redaction and encryption** where it was captured, and the **Response**. Encrypted values the model saw appear as tokens. Each turn also shows whether its content can be checked against the endpoint's signed receipt:
+
+| Status | Meaning |
+| :--- | :--- |
+| **Matches signed receipt** | The captured request and response match what the endpoint signed when the exchange happened. |
+| **Does not match its record** | The captured content does not match what was recorded for the exchange. |
+| **Receipt not received yet** | The signed receipt has not reached the web console yet. |
+| **Truncated** | The exchange was larger than the capture limit, so only its beginning was kept. |
+| **Cannot be decrypted** | The key for this content is missing or has been destroyed. |
+| **Deleted under retention** | The content was deleted when the retention period ended. |
+| **Not captured** | Capture did not apply to this turn, so only its hashes and receipt were kept. |
+
+Owners can select **Delete content** to delete a conversation's captured content. Its keys are destroyed, so it cannot be recovered. Signed receipts remain.
+
+## Conversation tags
+
+The Mac and Windows apps tag captured conversations with your organization's topics, such as Legal or Finance, so readers can filter conversations and you can be alerted when a topic comes up.
+
+- **A tag is a best guess, made on the computer.** The app reads only what the person wrote in their newest message, not files, tool output, or the AI's reply, and sends only which tags applied. Nothing is decrypted on the web console to tag a conversation.
+- **Only captured conversations are tagged.** When capture is off for a person, the app does not tag at all.
+- **Tagging never delays a request.** It runs after the reply. A turn the app cannot tag within five seconds is captured without tags.
+- **A conversation with no tag is normal.** Tagging works on English text.
+
+### Default tags
+
+Every organization starts with eight tags: Legal, HR and people, Finance, Source code, Health, Security, Customer data, and Strategy and M&A. You can edit or delete them, and **Restore default tags** adds back any default that was deleted.
+
+### Add or edit a tag
+
+<Steps>
+  <Step title="Open Tags">
+    On **Conversations**, select **Tags**.
+  </Step>
+  <Step title="Add or edit">
+    Select **Add a tag**, or the pencil on an existing tag.
+  </Step>
+  <Step title="Describe the topic">
+    Enter a **Name** and, if you like, a description. Under **Signals**, enter up to eight short phrases, one per line, for things that appear in text about the topic, such as "contract clause" or "invoice amount". Concrete phrases work better than the topic name alone.
+  </Step>
+  <Step title="Set alerts">
+    To be emailed when a conversation gets this tag, turn on **Email an alert when a conversation gets this tag** and tick who receives it. Only people allowed to read conversations can be chosen.
+  </Step>
+  <Step title="Save">
+    Select **Add tag** or **Save**.
+  </Step>
+</Steps>
+
+An organization can have up to 25 tags. Changes reach the apps at their next configuration refresh, and conversations already tagged keep their tags. Deleting a tag removes it from every conversation.
+
+### Tag alerts
+
+An alert email names the tag, the person, and the application, never the content. Each tag sends at most one email per conversation and at most 20 an hour. The next one says further alerts for that tag are paused until the hour ends.
+
+### Filter and edit tags on conversations
+
+In **Captured conversations**, the **Tag** filter shows only conversations with that tag, and each row shows its tags. On an opened conversation, hover a tag to see whether Qanapi Fathom or a person added it. Owners can add a tag with **Add a tag** or remove one with its remove button. The apps never undo a choice made by hand.
+
+## Related pages
+
+- [Groups](/karst_fathom/admin/groups)
+- [Endpoints, activity, and reports](/karst_fathom/admin/endpoints-and-activity)
+- [Key terms](/karst_fathom/key-terms)

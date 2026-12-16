@@ -1,0 +1,135 @@
+---
+title: "Endpoints, activity, and reports"
+sidebarTitle: "Endpoints and activity"
+description: "See every enrolled computer, revoke or restore one, verify signed receipts, act on protection alerts, and run reports."
+---
+
+An **endpoint** is one installation of Qanapi Fathom on one computer, signed in by one person to your organization. Each endpoint checks in with the web console regularly, and it signs a receipt for each AI exchange it protects. This page explains how owners and admins watch endpoints, verify receipts, respond when a computer stops being protected, and report on the program.
+
+## Who can do what
+
+| Task | Owner | Admin | Member |
+| :--- | :--- | :--- | :--- |
+| See endpoints in **Fleet** | All | All | Their own |
+| Rename or revoke an endpoint | Any | Any | Their own |
+| Restore a revoked endpoint | Yes | Yes | No |
+| See members without Fathom, and the **Activity** tab | Yes | Yes | No |
+| Receive protection alert emails | Yes | Yes | No |
+| Open the audit log | Yes | Yes | Yes |
+| **AI program overview** report | Yes | Yes | No |
+| **Company usage** and **User activity** reports | Yes | No | No |
+
+## The Fleet tab
+
+Open **Protection**, **Endpoints**. The **Fleet** tab lists each computer with its **Endpoint** name, **Member**, **App** version, **Key**, **Policy** version, recent activity, and **Presence**. **Get it for Mac** and **Get it for Windows** download the installers.
+
+| Presence | Meaning |
+| :--- | :--- |
+| **Online** | The app checked in within about two check-in intervals. |
+| **Stale** | The app last checked in within the past day. A notice above the list counts stale endpoints. |
+| **Offline** | The app has not checked in for more than a day, for example because the computer is off. |
+| **Never seen** | The endpoint enrolled but has not checked in since. |
+| **Signed out** | The person signed out of the app. |
+| **Revoked** | The endpoint was revoked, by an administrator or by the person (uninstalling the Mac app also revokes the Mac). |
+
+Apps check in every few minutes while they run (the policy sets how often), so presence is not live.
+
+Below the list, owners and admins see **Not installed yet**: members who have no active endpoint, and people who were invited but have not joined.
+
+### Endpoint details
+
+In **Actions**, select **Details** to open an endpoint. Details show:
+
+- The **App version**, and **Update available** when a newer release exists.
+- When it **Enrolled**, was **Last seen**, and last received its configuration, and which policy version it runs.
+- **Protection check**: whether every application it is set to protect is protected, and since when.
+- **Connection**: gateway mode or subscription mode, and the state the app reported.
+- **Signing key**: the key's backend (for example the Mac's Secure Enclave or the PC's TPM), algorithm, SHA-256 fingerprint, and public key. You can compare the fingerprint with the one shown in the app.
+- **Recent activity**: the endpoint's latest receipts.
+
+### Rename, revoke, and restore
+
+From **Actions**:
+
+- **Rename** changes the name shown in the web console.
+- **Revoke** stops the app on that computer at its next check-in. Use it for a lost, replaced, or retired computer.
+- **Restore** makes a revoked endpoint work again at its next check-in. Only owners and admins can restore.
+
+## Protection alerts
+
+The Mac and Windows apps check every 30 seconds that they still protect every application they are set to protect. When an app stops protecting one:
+
+- **Endpoints** marks that computer **Not protected**. The warning above the list offers **Show only these**, and the endpoint's details list each failed check, what it means, and since when.
+- Owners and admins see a card on the **Dashboard**.
+- Owners and admins receive one email at once, naming the computer, the person, and what failed, with an **Open endpoints** button. They receive another email when the computer is protected again.
+- The audit log records each loss and each recovery.
+
+To limit email, Fathom sends at most 20 protection alert emails per organization in an hour. The next one says further alerts are paused until the hour ends; the **Endpoints** page still shows every computer that is not protected.
+
+For causes and fixes on a computer, see [Troubleshooting on a Mac](/karst_fathom/mac/troubleshooting) and [Troubleshooting on Windows](/karst_fathom/windows/troubleshooting).
+
+## The Activity tab
+
+**Activity**, on the **Endpoints** page, shows signed receipts from every enrolled endpoint. Owners and admins can use it.
+
+At the top, totals show **Requests**, **Values redacted**, **Blocked**, and **Endpoints** for the chosen range. Filter the list by:
+
+| Filter | Choices |
+| :--- | :--- |
+| **Range** | **Last 24 hours**, **Last 7 days**, **Last 30 days**, or **Last 90 days** |
+| **Endpoint** | One endpoint, or **All endpoints** |
+| **Application** | One application, or **All applications** |
+| **Provider** | One AI provider, or **All providers** |
+| **Result** | **Succeeded**, **Blocked by policy**, **Errors**, or **Any result** |
+| **Search** | A model, path, or application |
+
+Turn on **Redacted only** to see only exchanges where values were protected. Select **Apply** to filter, **Reset** to clear, and **Export CSV** to download the receipts.
+
+Endpoints upload receipts on each check-in when the policy allows it. The policy also sets how long receipts are kept. See [Endpoint policy](/karst_fathom/admin/endpoint-policy).
+
+## Receipts and verification
+
+A receipt is signed evidence of one AI exchange: when it happened, which application and model were used, and what kinds of values were protected. It never contains the values.
+
+Select **Details** on a receipt to see:
+
+| Section | What it shows |
+| :--- | :--- |
+| **Verification** | Whether the signature is valid against the public key enrolled for the endpoint, and whether the record stored on the control plane matches what was signed. It also reports where the endpoint said its key is stored. |
+| **What was protected** | Each **Label**, what **Caught by** it (pattern rule, training profile example, or on-device model), the **Action** (**Encrypted** or **Redacted**), and the **Count**. Never the values. |
+| **Request** | Provider, model, status, latency, sizes, values redacted, values restored in the reply, routing, images and files, and the policy version. |
+| **Signed record** | The exact signed text and the signature. |
+| **Signing key** | The algorithm, the SHA-256 fingerprint, and the public key, so you can verify the signature yourself. |
+| **Endpoint** | The endpoint, person, platform, and Qanapi Fathom version. |
+
+A red **Sent without protection** notice marks an exchange that went out without Fathom's protection by an allowed choice, such as an upload the person chose to send. The endpoint states this in the signed record.
+
+If **Signature does not verify** appears, the endpoint may have enrolled a new key since, or the record was altered after it arrived.
+
+## Audit log
+
+Open **Activity**, **Audit log** to see every recorded event in the organization: changes to settings, sign-ins, library reads, decryptions, and every opened captured conversation. Search the log, filter it by type, and select **View** on an entry for its details. AI requests themselves are on the **Activity** tab under **Endpoints**.
+
+## Reports
+
+Open **Activity**, **Reports**. Each report covers a period you choose where it applies, and **Download CSV** saves it. Reports show metadata only, never what anyone wrote.
+
+| Report | Who can open it | What it shows |
+| :--- | :--- | :--- |
+| **AI program overview** | Owners and admins | How many members use Qanapi Fathom and how many are not active yet; a **User roster** marking each person, including pending invitations; the keywords the policy protects; and every template with its author, status, and how often it was used. |
+| **Company usage** | Owners | Transactions through Qanapi Fathom and network gateways, transactions by AI tool, users, and tokens for gateway traffic. |
+| **User activity** | Owners | For each person, their role, the AI models they used, their transactions, and how much Fathom protected. |
+
+## Send events to your own collector (beta)
+
+<Note>
+  OpenTelemetry export is a beta that Qanapi turns on for selected organizations. Contact your Qanapi representative to turn it on.
+</Note>
+
+Where it is on, owners and admins open **Advanced**, **OpenTelemetry** to send your organization's AI request and audit log events to your own OpenTelemetry collector or observability service. Enter the **Collector address** (it must use HTTPS and be reachable from the internet), any authentication **Headers**, and the **Events to send**, turn on **Send events**, and select **Save**. **Send test event** checks the connection. Events never contain prompts, responses, file names, or protected values. **Include people and computer names** adds each person's name and email address and the computer's name.
+
+## Related pages
+
+- [Endpoint policy](/karst_fathom/admin/endpoint-policy)
+- [Conversation capture and tags](/karst_fathom/admin/conversations)
+- [Key terms](/karst_fathom/key-terms)

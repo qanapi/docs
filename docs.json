@@ -57,6 +57,62 @@
             ]
           },
           {
+            "group": "Karst_Fathom",
+            "pages": [
+              "karst_fathom/overview",
+              "karst_fathom/quickstart",
+              "karst_fathom/key-terms",
+              {
+                "group": "Mac app",
+                "pages": [
+                  "karst_fathom/mac/install",
+                  "karst_fathom/mac/ai-applications",
+                  "karst_fathom/mac/everyday-use",
+                  "karst_fathom/mac/protect-files",
+                  "karst_fathom/mac/updates-and-support",
+                  "karst_fathom/mac/troubleshooting"
+                ]
+              },
+              {
+                "group": "Windows app",
+                "pages": [
+                  "karst_fathom/windows/install",
+                  "karst_fathom/windows/ai-applications",
+                  "karst_fathom/windows/everyday-use",
+                  "karst_fathom/windows/protect-files",
+                  "karst_fathom/windows/updates-and-support",
+                  "karst_fathom/windows/troubleshooting"
+                ]
+              },
+              {
+                "group": "Administration",
+                "pages": [
+                  "karst_fathom/admin/web-console",
+                  "karst_fathom/admin/members",
+                  "karst_fathom/admin/domains",
+                  "karst_fathom/admin/single-sign-on",
+                  "karst_fathom/admin/groups",
+                  "karst_fathom/admin/endpoint-policy",
+                  "karst_fathom/admin/training-profiles",
+                  "karst_fathom/admin/models-and-routing",
+                  "karst_fathom/admin/keys",
+                  "karst_fathom/admin/library",
+                  "karst_fathom/admin/templates",
+                  "karst_fathom/admin/endpoints-and-activity",
+                  "karst_fathom/admin/conversations"
+                ]
+              },
+              {
+                "group": "Grok Bot (Beta)",
+                "pages": [
+                  "karst_fathom/grok-bot/overview",
+                  "karst_fathom/grok-bot/connect",
+                  "karst_fathom/grok-bot/dashboard"
+                ]
+              }
+            ]
+          },
+          {
             "group": "Qanapi Flow",
             "pages": [
               "qanapi-flow/purchase",
