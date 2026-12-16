@@ -1,0 +1,78 @@
+---
+title: "Protect files on Windows"
+sidebarTitle: "Protect files"
+description: "Protect a folder of documents on your PC with a template, review held files, watch folders, and review protection history."
+---
+
+**Protect files** protects a whole folder of documents on your PC before they reach your organization's library. A template describes one kind of document, such as a patient intake form: which fields hold sensitive values, how to find each one, and whether each value is encrypted or redacted. Fathom applies the template on your PC and uploads only the protected copies. Your original files are never changed.
+
+Everyone in the organization can use **Protect files**. Owners and admins create the templates; see [Templates](/karst_fathom/admin/templates).
+
+## Before you start
+
+- Your organization must have at least one published template.
+- You need access to at least one library. If you cannot choose a library, ask your administrator for access. See [Library](/karst_fathom/admin/library).
+
+## Protect a folder
+
+<Steps>
+  <Step title="Open Protect files">
+    In the Qanapi Fathom window, select **Protect files** in the sidebar, or press Ctrl+4.
+  </Step>
+  <Step title="Choose a template and a library">
+    Under **Protect a folder**, choose a **Template** and a **Library**.
+  </Step>
+  <Step title="Choose the folder">
+    Select **Choose folder and start**, then choose the folder of documents to protect.
+  </Step>
+  <Step title="Let the run finish">
+    Fathom reads every PDF, Word (.docx), and text file in the folder and its subfolders on your PC. It finds the fields that the template names, checks the rest of each document with the on-device classifier, and encrypts or redacts each sensitive value. Only the protected copy of each document is uploaded.
+  </Step>
+</Steps>
+
+While a run is in progress, you can **Pause**, **Resume**, or **Stop** it. A file that is already in the library is not uploaded again.
+
+Each encrypted value uses a key made for that document alone, so people your organization allows to decrypt can restore it in the web console. A redacted value is removed permanently. AI applications that read the library through library tools see only the encrypted and redacted markers, never the values.
+
+## Review held files
+
+Fathom holds a file for review, instead of uploading it, when the file does not match the template well enough, has no text, or cannot be read. Held files stay on your PC until you decide. Nothing held is uploaded on its own.
+
+For each held file, choose one of the following:
+
+- **Protect anyway** protects the file and uploads the protected copy.
+- **Skip** leaves the file out.
+
+If your administrator changes the template, select **Check held files again**.
+
+## Watch a folder
+
+Fathom can keep watching a folder and protect new or changed files as they arrive.
+
+<Steps>
+  <Step title="Turn on watching">
+    Under **Protect a folder**, check **Keep watching this folder**.
+  </Step>
+  <Step title="Choose how often">
+    Choose **Every 15 minutes**, **Every hour**, or **Once a day**.
+  </Step>
+  <Step title="Choose the folder">
+    Select **Choose folder and start**, then choose the folder. Fathom protects the files in the folder at once.
+  </Step>
+</Steps>
+
+While the app runs, each check protects only the files that are new or changed since the last check, into the library you chose. Files changed in the last minute wait for the next check, so that a file is never protected while it is still being copied. Unchanged files are not sent again.
+
+**Watched folders** lists each watch with its last and next check and its counts. Each watch has **Check now**, **Pause** or **Resume**, **Stop watching**, and **Review held files**. A notification tells you when files are held.
+
+A watch pauses itself and says why when the folder is missing, when the template is deleted or unpublished, or when access was lost. When Fathom cannot reach your organization, the watch keeps trying.
+
+## Protection history
+
+Select **Protection history** in **Protect files** to see every run on this PC, newest first. Each entry shows the date and time, the source folder, the template, the library, the number of files protected, held, skipped, and failed, who ran it, and whether it was a watched or a manual run.
+
+Select a run to see every file with its outcome and reason. Select **Export CSV** to save the list.
+
+<Note>
+  Watches and protection history hold file names and reasons, never the protected values. Signing out erases them from this PC.
+</Note>

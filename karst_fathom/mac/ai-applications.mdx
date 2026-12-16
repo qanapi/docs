@@ -1,0 +1,75 @@
+---
+title: "AI applications on a Mac"
+sidebarTitle: "AI applications"
+description: "Which AI applications Qanapi Fathom for Mac protects, what you do for each, and what each application status means."
+---
+
+Qanapi Fathom protects an AI application by sending the application's requests through a small service inside the app on your Mac, called the local gateway. The gateway applies your organization's policy to each request before it leaves your Mac. This page explains which applications Fathom sets up, what you need to do for each one, and how to read their statuses.
+
+## Choose applications during setup
+
+After you enroll, setup lists the applications your organization recommends.
+
+<Steps>
+  <Step title="Choose applications">
+    Turn on the switch next to each application you want Fathom to protect. An application your organization requires is already on and cannot be turned off.
+  </Step>
+  <Step title="Apply your choices">
+    Select **Protect selected applications**. If an application was open while Fathom set it up, Fathom asks you to relaunch it. The application is not protected until it relaunches.
+  </Step>
+  <Step title="Finish setup">
+    The last step, "Qanapi Fathom is now protecting your Mac", summarizes your organization's policy. Select **Finish Setup**.
+  </Step>
+</Steps>
+
+You can change these choices later under **Applications** in the Qanapi Fathom window. Your administrator can also mark an application as required, which means Fathom always protects it, or block an application. See [Endpoint policy](/karst_fathom/admin/endpoint-policy).
+
+## Supported applications
+
+| Application | What Fathom changes | What you do |
+| :--- | :--- | :--- |
+| Claude Desktop | Adds Fathom to Claude Desktop's configuration | Relaunch Claude Desktop when Fathom asks |
+| Claude Code (in the terminal, the VS Code and JetBrains extensions, and the Code tab in Claude Desktop) | Points Claude Code at Fathom in its settings file | Restart any open Claude Code sessions |
+| Codex (the terminal tool, and Codex in the ChatGPT app) | Adds Fathom to the Codex configuration file | Restart Codex. Codex needs an OpenAI key that your organization provides; until then its status reads **Needs API key** |
+| ChatGPT | Nothing. Setup shows **Manual setup** | ChatGPT is not protected. Fathom does not set up the system proxy that ChatGPT would need |
+
+Your administrator adds the organization's OpenAI and Anthropic keys in the web console. See [Keys](/karst_fathom/admin/keys).
+
+## Gateway mode and subscription mode
+
+Your administrator chooses how Fathom protects Claude Desktop. You do not choose the mode on your Mac.
+
+| | Gateway mode | Subscription mode |
+| :--- | :--- | :--- |
+| Claude account | A separate, protected Claude Desktop workspace. Signing in to Claude.ai is turned off in Claude Desktop | Claude Desktop stays signed in to your own Claude.ai account |
+| Earlier Claude.ai chats | Not shown in Claude Desktop (still available in a browser) | Shown as usual |
+| Billed to | Your organization's API key | Your own Claude plan |
+| What Fathom protects | Chat and the Code tab | Chat, the Code tab, projects, chat titles, text uploads, and Cowork |
+| One-time step | None | macOS asks for your Mac password once (see below) |
+
+In subscription mode, Claude Code also uses your own Claude sign-in.
+
+### Trust the local certificate (subscription mode)
+
+In subscription mode, Fathom reads Claude Desktop's traffic through a certificate that it creates on your Mac. The certificate is named "Qanapi Fathom Local Protection" and works only for Claude's own sites. macOS asks for your Mac password once to trust it.
+
+If you cancel the password prompt, Claude Desktop stays in gateway mode, its status reads **Needs certificate trust**, and Fathom offers the change again the next time it starts. To finish now, select **Configure automatically** under **Applications**, then enter your Mac password.
+
+When your administrator switches modes, an alert explains the change. Relaunch Claude Desktop to apply it.
+
+## Application statuses
+
+**Applications** shows one status for each application. Fathom shows **Protected** only after a request from the application has actually reached it, because a configuration alone does not prove that the application uses it.
+
+| Status | Meaning |
+| :--- | :--- |
+| **Protected** | Fathom set up the application and has received requests from it. |
+| **Waiting for a request** | Fathom set up the application, but no request has reached Fathom yet. Send a message from the application. |
+| **Not protected** | Protection is turned off for the application, or a protection check found a problem. For Claude Desktop, this can also mean it is still signed in to Claude.ai in gateway mode; select **Relaunch Claude Desktop**. |
+| **Protected once installed** | The application is not installed on this Mac. Fathom protects it once you install it. |
+| **Not protected yet** | Fathom cannot set up this application, as with ChatGPT. |
+| **Needs API key** | Codex needs an OpenAI key from your organization. Ask your administrator. |
+| **Needs certificate trust** | In subscription mode, your Mac does not trust Fathom's local certificate yet. Select **Configure automatically**. |
+| **Failed** | Fathom could not change the application's settings. The message under the status says why. |
+
+For help with a status that does not clear, see [Troubleshooting on a Mac](/karst_fathom/mac/troubleshooting).

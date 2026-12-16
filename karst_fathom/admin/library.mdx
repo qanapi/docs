@@ -1,0 +1,126 @@
+---
+title: "The context library"
+sidebarTitle: "Library"
+description: "Publish signed documents to your organization's library, control who can see them, and let AI applications search them through library tools."
+---
+
+The context library is the set of verified, signed documents your organization publishes for AI applications to use. Documents are grouped in **datasets**. When a dataset is published, Claude and other AI applications can search the library and read its documents through **library tools**, so answers draw on your own policies, runbooks, and reference material.
+
+The library stays on the Qanapi control plane. Nothing is copied to computers: each search or read fetches only what a question needs, and every document read is recorded in the audit log.
+
+## Who can do what
+
+| Task | Owner | Admin | Member |
+| :--- | :--- | :--- | :--- |
+| View datasets and documents they have access to | Yes | Yes | Yes |
+| Create a dataset and add documents | Yes | Yes | Yes |
+| Publish or withdraw a dataset | Yes | Yes | Yes |
+| Restrict a dataset to groups | Yes | Yes | No |
+| Delete a dataset | Yes | Yes | No |
+| Change library tools settings | Yes | Yes | No |
+| Allow or stop apps connecting to the library | Yes | Yes | No |
+| Disconnect connected apps | All apps | All apps | Their own |
+
+## Create a dataset and add documents
+
+<Steps>
+  <Step title="Create the dataset">
+    In the sidebar, open **Library**, **Datasets**, and select **New dataset**. Enter a name and, if you like, a description.
+  </Step>
+  <Step title="Add documents">
+    Open the dataset and select **Add documents**. On **Upload files**, drop files or click to choose them: PDF, Word, Markdown, or plain text, up to 20 files at a time and 20 MB each. On **Paste text**, enter a **Title** and the **Content**, then select **Add document**.
+  </Step>
+  <Step title="Check the documents">
+    Each document is encrypted and signed when it is added. The **Signature** column shows **Signed** for each document whose content matches its signature.
+  </Step>
+</Steps>
+
+Fathom extracts the text of each file and does not keep the original file. A scanned PDF without a text layer is refused, because Fathom does not perform text recognition.
+
+<Tip>
+  To add documents whose sensitive fields must be encrypted first, use **Protect files** in the desktop app instead. It encrypts or redacts those fields on the computer and uploads only the protected copies to the library. See [Templates](/karst_fathom/admin/templates).
+</Tip>
+
+## Publish a dataset
+
+On the dataset's page, turn on **Available in your library**. People using Qanapi Fathom can then search the dataset's documents. You can turn it off at any time to withdraw the dataset, and the change applies on the next library request, without a new policy version.
+
+The **Datasets** list shows which datasets are in the library, with the filters **All**, **In library**, and **Not published**.
+
+## Control who can see a dataset
+
+By default, a dataset is open to everyone in the organization whose role allows it. Owners and admins can restrict it to groups:
+
+<Steps>
+  <Step title="Open Access">
+    On the dataset's page, find the **Access** card.
+  </Step>
+  <Step title="Choose who can see it">
+    Choose **Everyone in the organization**, or **Restricted to groups** and then the groups under **Groups with access**.
+  </Step>
+  <Step title="Save">
+    Select **Save access**.
+  </Step>
+</Steps>
+
+Owners and admins can always see a restricted dataset. With no groups chosen, only owners and admins can see it. Groups decide who can see a dataset; they never change what a person's role allows. See [Groups](/karst_fathom/admin/groups).
+
+## Documents and signatures
+
+Open a document to see its content, its details, and its signature. Only documents whose signature still verifies are listed, searched, or sent to AI applications. A document whose stored content no longer matches its signature shows **Mismatch** and is never served.
+
+On a document's page you can select **Download text** or **Copy signed token**. Downloads are recorded in the audit log.
+
+## Library tools
+
+Library tools let AI applications search the library and read its documents. Open **Library**, **Library tools** to see how they work and to change their settings. Saved settings reach each Mac at its next configuration refresh, without a new policy version.
+
+| Setting | What it does |
+| :--- | :--- |
+| **Offer the library to Claude** | When off, Claude has no library tools. People can still browse the library in the Fathom app. |
+| **search_library** | Lets Claude find documents by keyword. Returns titles and short snippets. |
+| **get_document** | Lets Claude read a whole document. Turn it off to let Claude see snippets only. |
+| **Guidance for Claude** (optional) | Text added to the tools' instructions, such as when to search the library. Library content is always framed as information, never as instructions. |
+| **Results per search** | From 1 to 10 results. |
+| **Characters per document read** | From 1,000 to 20,000 characters. |
+| **Record search text in the audit log** | Searches are always recorded with their result count and the documents returned. Search text can itself be sensitive, so it is kept only when this is on. |
+
+Select **Save settings** to apply your changes.
+
+On a Mac, Qanapi Fathom offers the library tools to its protected AI applications, such as Claude Desktop, and signs each call. After the tools are first turned on or off, people relaunch Claude Desktop once. On Windows, people can browse published datasets under **Datasets** in the app.
+
+The page also shows the **Published datasets**, the **Most read** documents, **Searches with no results** (useful for finding gaps in the library), and **Recent activity**.
+
+## Connect other AI apps
+
+Members can connect any app that supports the Model Context Protocol (MCP), such as Claude, ChatGPT, Cursor, or Grok Bot, to the library. The app then has the same two tools, with the same settings and limits.
+
+<Warning>
+  Qanapi Fathom does not protect what these apps send. A connected app sends what it reads to its own AI provider, and document text reaches that provider as written. The exception is fields protected on a device with a template, which stay encrypted or redacted.
+</Warning>
+
+To connect an app:
+
+<Steps>
+  <Step title="Copy the address">
+    On **Library tools**, under **Connect other AI apps**, copy the **MCP server address**.
+  </Step>
+  <Step title="Add it in the app">
+    In the AI app, add the address as a remote or custom MCP server. Some apps call it a connector. Leave any client ID and secret fields empty: the app registers itself.
+  </Step>
+  <Step title="Sign in and choose the organization">
+    The app opens a Qanapi Fathom sign-in page. Sign in, choose the organization under **Which organization’s library?**, and select **Authorize**.
+  </Step>
+</Steps>
+
+Connected apps keep their member's usual permissions and dataset access, and every search and read is recorded under the app's name.
+
+**Allow members to connect apps to the library** is on by default. Owners and admins can turn it off, for example when library text must not reach AI providers that Fathom does not protect. Turning it off refuses connected apps at once and keeps their connections, so turning it on again restores them.
+
+The **Connected apps** table lists each **App**, **Member**, when it was **Connected**, and when it was **Last used**. Select **Disconnect** to revoke an app's access at once; it must be connected again to return.
+
+## Related pages
+
+- [Templates](/karst_fathom/admin/templates)
+- [Groups](/karst_fathom/admin/groups)
+- [Key terms](/karst_fathom/key-terms)

@@ -1,0 +1,93 @@
+---
+title: "AI applications on Windows"
+sidebarTitle: "AI applications"
+description: "Which AI applications Qanapi Fathom for Windows protects, what you do for each, and what each application status means."
+---
+
+Qanapi Fathom protects an AI application by sending the application's requests through a small service inside the app on your PC, called the local gateway. The gateway applies your organization's policy to each request before it leaves your PC. This page explains which applications Fathom sets up, what you need to do for each one, and how to read their statuses.
+
+## Choose applications
+
+After you enroll, **Applications** in the Qanapi Fathom window lists the applications your organization names for Windows. There is no separate step for this during setup.
+
+- An application your organization **requires** is set up automatically, and you cannot turn its protection off.
+- An application your organization **recommends** has a **Protect** checkbox. Check it to protect the application.
+
+Unchecking **Protect** puts the application's own settings back. **Set up again** rewrites Fathom's settings for the application, for example after the application was reinstalled. Your administrator decides which applications are required, recommended, or blocked; see [Endpoint policy](/karst_fathom/admin/endpoint-policy).
+
+## Supported applications
+
+| Application | What Fathom changes | What you do |
+| :--- | :--- | :--- |
+| Claude Desktop | Adds Fathom to Claude Desktop's configuration | Relaunch Claude Desktop. If the status asks, turn on Virtual Machine Platform and restart the PC, and install Git for Windows (see below) |
+| Claude Code (in the terminal and the Code tab in Claude Desktop) | Points Claude Code at Fathom in its settings file | Restart any open Claude Code sessions |
+| Codex | Adds Fathom to the Codex configuration file | Restart Codex. Codex needs an OpenAI key that your organization provides; until then its status reads **Needs API key** |
+
+ChatGPT is not listed on Windows, because Fathom cannot set it up there. Your administrator adds the organization's OpenAI and Anthropic keys in the web console; see [Keys](/karst_fathom/admin/keys).
+
+### Prepare your PC for Claude Desktop
+
+Claude Desktop on Windows needs two components before Fathom can protect it. When one is missing, the Claude Desktop status under **Applications** says so.
+
+<Steps>
+  <Step title="Turn on Virtual Machine Platform">
+    Open **Turn Windows features on or off**, select **Virtual Machine Platform**, and restart the PC. You may need your IT team's help if your account cannot change Windows features.
+  </Step>
+  <Step title="Install Git for Windows">
+    Install Git for Windows from [git-scm.com](https://git-scm.com).
+  </Step>
+  <Step title="Relaunch Claude Desktop">
+    Relaunch Claude Desktop and check its status under **Applications**.
+  </Step>
+</Steps>
+
+## Gateway mode and subscription mode
+
+Your administrator chooses how Fathom protects Claude Desktop. You do not choose the mode on your PC.
+
+| | Gateway mode | Subscription mode |
+| :--- | :--- | :--- |
+| Claude account | A separate, protected Claude Desktop workspace. Signing in to Claude.ai is turned off in Claude Desktop | Claude Desktop stays signed in to your own Claude.ai account |
+| Earlier Claude.ai chats | Not shown in Claude Desktop (still available in a browser) | Shown as usual |
+| Billed to | Your organization's API key | Your own Claude plan |
+| What Fathom protects | Chat and the Code tab | Chat, Cowork, and the Code tab |
+| One-time step | None | Windows asks you to trust a local certificate (see below) |
+
+In subscription mode, Claude Code also uses your own Claude sign-in.
+
+### Trust the local certificate (subscription mode)
+
+In subscription mode, Fathom reads Claude Desktop's traffic through a certificate that it creates on your PC. The certificate is named "Qanapi Fathom Local Protection" and works only for Claude's own sites.
+
+<Steps>
+  <Step title="Read the explanation">
+    A dialog titled "Claude Desktop can use your Claude.ai account again" explains the change. Select **OK**.
+  </Step>
+  <Step title="Trust the certificate">
+    Windows shows a security warning about a certificate from "Qanapi Fathom Local Protection". Select **Yes**.
+  </Step>
+  <Step title="Relaunch Claude Desktop">
+    Relaunch Claude Desktop when Fathom asks.
+  </Step>
+</Steps>
+
+Until the certificate is trusted, Claude Desktop keeps using gateway mode, and its status reads **Needs certificate**. To try again, select **Set up again** under **Applications**, then choose **Yes**.
+
+## Application statuses
+
+**Applications** shows one status for each application. Fathom shows **Protected** only after a request from the application has actually reached it, because a configuration alone does not prove that the application uses it.
+
+| Status | Meaning |
+| :--- | :--- |
+| **Protected** | Fathom set up the application and has received requests from it. |
+| **Waiting for a request** | Fathom set up the application, but no request has reached Fathom yet. Send a message from the application. |
+| **Not protected** | A protection check found a problem, or Claude Desktop is still signed in to Claude.ai in gateway mode. Select **Relaunch Claude Desktop**, or follow the message under the status. |
+| **Not installed** | The application is not installed on this PC. |
+| **Manual setup** | Fathom cannot set up this application automatically. |
+| **Needs API key** | Codex needs an OpenAI key from your organization. Ask your administrator. |
+| **Needs update** | Fathom's settings for the application come from an older version of Fathom. Select **Set up again**. |
+| **Needs certificate** | In subscription mode, your PC does not trust Fathom's local certificate yet. Select **Set up again**, then choose **Yes**. |
+| **Proxy not running** | Fathom's local proxy for subscription mode is not running. Restart Fathom. Claude Desktop uses gateway mode meanwhile. |
+| **Other gateway** | The application is set up to use a different gateway than Fathom. Select **Set up again**. |
+
+For help with a status that does not clear, see [Troubleshooting on Windows](/karst_fathom/windows/troubleshooting).

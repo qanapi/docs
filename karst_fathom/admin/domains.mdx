@@ -1,0 +1,53 @@
+---
+title: "Verified domains"
+sidebarTitle: "Domains"
+description: "Prove that your organization owns its email domain, let colleagues join automatically, and choose how people on the domain sign in."
+---
+
+A verified domain proves that your organization owns an email domain, such as your company's. Once a domain is verified, you can let people with that email domain join your organization on their own, and choose how they sign in: any method, Google only, or your own [single sign-on](/karst_fathom/admin/single-sign-on) provider.
+
+Owners and admins manage domains under **Settings**, **Domains**.
+
+## Verify a domain
+
+<Steps>
+  <Step title="Add the domain">
+    Open **Settings**, **Domains**. Under **Verified domains**, enter the **Domain** and select **Add domain**. Public email providers cannot be claimed. The domain shows **Pending verification**.
+  </Step>
+  <Step title="Publish the DNS record">
+    The page shows a DNS TXT record, with a **Host** and a **Value**, each with a copy button. Publish this record in your domain's DNS.
+  </Step>
+  <Step title="Verify">
+    Select **Verify now**. Records can take a few minutes to appear. If verification fails, the page shows the reason; wait a few minutes and try again. When it succeeds, the domain shows **Verified**.
+  </Step>
+</Steps>
+
+Fathom checks every verified domain again once a day and shows when it was **Last checked**. Keep the TXT record published: if the record disappears, the domain loses its verification.
+
+To give up a domain, select **Remove**. People from that domain then no longer join automatically.
+
+## Auto-join
+
+With **Auto-join new users** on, anyone with an email address on the domain joins your organization the first time they sign in, for example with **Continue with Google** or through your single sign-on provider. They do not need an invitation. They join with the domain's **Default role**, which starts as Member, and they are added to the **Everyone** group.
+
+Auto-join is on when you add a domain. Turn it off if you want people on the domain to join by [invitation](/karst_fathom/admin/members) only.
+
+<Note>
+  A verified domain belongs to one organization. People on a verified domain without auto-join cannot start a separate organization of their own; they join by invitation.
+</Note>
+
+## Choose how people sign in
+
+For each verified domain, you can require one sign-in method.
+
+| Setting | Effect |
+| :--- | :--- |
+| None (the default) | People sign in with any available method: password, Google, or single sign-on. |
+| **Require Google sign-in** | People on the domain sign in only with their Google Workspace account on that domain. Password sign-in and reset are off, so suspending someone in Google Workspace stops new sign-ins. |
+| **Single sign-on** and **Require single sign-on** | Choose one of your organization's identity providers under **Single sign-on** to offer it to people on the domain. Turn on **Require single sign-on** to make it the only way in. |
+
+<Warning>
+  Before you turn on **Require Google sign-in** for your own email domain, connect your own Google account under **Account Settings**, **Social Connections**. The page refuses the setting until you do, so you are not locked out.
+</Warning>
+
+**Require single sign-on** is refused until the provider is turned on and has passed a test sign-in. When it is on, the password form is hidden for people on the domain, and organization owners keep their password for emergencies; every such sign-in is recorded. Turning the provider off returns the domain to every sign-in method, so a broken provider never locks people out. See [single sign-on](/karst_fathom/admin/single-sign-on).
