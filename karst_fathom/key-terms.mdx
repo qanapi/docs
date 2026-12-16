@@ -1,0 +1,88 @@
+---
+title: "Key terms"
+sidebarTitle: "Key terms"
+description: "Definitions of the terms used in Qanapi Fathom, its apps, and its web console."
+---
+
+These are the terms used across Qanapi Fathom, the Mac and Windows apps, and the web console, grouped by topic and listed alphabetically within each group.
+
+## The product
+
+| Term | Meaning |
+| :--- | :--- |
+| **Endpoint** | One installation of the Fathom app on one computer, signed in by one person to one organization. The web console lists endpoints under **Protection**, **Endpoints**. |
+| **Heartbeat** | The regular check-in each app makes with the web console, every 5 minutes by default. It decides how quickly a computer shows as online or offline. |
+| **Local gateway** | The small service inside the Fathom app that AI applications send their requests to. It applies the policy before a request leaves the computer. |
+| **Network gateway** | A gateway hosted by Qanapi for servers and scripts that cannot run the desktop app. Contact your Qanapi representative to discuss them. |
+| **Not protected** | The status a computer shows when one of Fathom's protection checks fails, for example when an application it should protect is no longer protected. Owners and admins are emailed. |
+| **On-device model** | The small AI model inside both apps that finds sensitive values. It runs on the computer and sends no text anywhere. |
+| **Organization** | Your company's space in Fathom. People, policy, keys, and evidence all belong to one organization. |
+| **Qanapi Fathom** | The product: desktop apps for Mac and Windows that protect AI requests, and the web console that manages them. Also called Fathom. |
+| **Web console** | The web application at [https://qanapi.ai](https://qanapi.ai) where owners and admins manage the organization, and where everyone signs in. |
+
+## Protection
+
+| Term | Meaning |
+| :--- | :--- |
+| **Application setting** | How the policy treats each AI application: **Required** (always protected), **Recommended** (each person chooses), or **Blocked** (never protected; the application still runs). |
+| **Classification** | Finding sensitive values in a request. Fathom does it on the computer with pattern rules, keywords, your training profile's examples, and the on-device model. |
+| **Classification mode** | What happens to findings: **Monitor** (record only), **Redact** (remove), **Encrypt** (replace with a value only your organization can decrypt), or **Block** (refuse the request). |
+| **Endpoint policy** | Your organization's rule set for its computers: allowed AI models, what is protected and how, routing, applications, receipts, and app settings. Each published change is a new version. Edited under **Protection**, **Policy**. |
+| **Gateway mode** | A way to protect Claude Desktop in which it uses your organization's API key through Fathom's local gateway. Its Claude.ai sign-in is turned off while it is protected. |
+| **Keyword** | A word or phrase, such as a project code name or a client name, that must never reach an AI model. Set on the Policy page. |
+| **Label** | The kind of a sensitive value, such as `EMAIL` or `PROJECT_CODENAME`. |
+| **Pattern** | A rule that finds values with a fixed shape, such as email addresses or account numbers. Fathom has built-in patterns, and administrators can add their own. |
+| **Pause** | Temporarily stopping protection on one computer, when the policy allows it. While paused, requests are sent without redaction, classification, or file checks. |
+| **Protected values** | Sensitive values sent to the AI model as placeholders, similar to `[EMAIL_1]`, and put back on the computer before the person reads the reply. |
+| **Public names** | Well-known names, such as AI products or your organization's own name, that are not protected on their own. |
+| **Routing** | Sending a conversation that contains sensitive information to a more private AI model. If that model cannot be used, the request is refused rather than sent elsewhere. |
+| **Sensitivity tier** | How sensitive a label is: internal, confidential, or restricted. Routing rules use tiers. |
+| **Subscription mode** | The default way to protect Claude Desktop. It stays signed in to each person's own Claude plan, and Fathom protects its traffic on the computer through a certificate, made on that computer, that works only for Claude's own sites. |
+| **Training profile** | Your organization's labels and examples that teach classification what is sensitive for you. It is context for the model, not a retrained model. |
+
+## Models
+
+| Term | Meaning |
+| :--- | :--- |
+| **Classification Agent** | A server-side classifier used by the Classification Playground to test training profiles. The web console lists them under **Advanced**, **Fathom Agents**. Desktop apps never use them. |
+| **Classification Playground** | A web console page for testing a training profile against sample text and correcting the results, under **Advanced**, **Playground**, **Classification**. |
+| **Model registry** | The **AI models** page, under **Settings**, where your organization lists the AI services it can use and how private each one is. |
+| **Provider key** | Your organization's saved key for an AI provider such as Anthropic or OpenAI, delivered securely to its computers. |
+| **Trust level** | How private an AI model connection is: **Frontier** (a model provider's own service), **Your cloud** (a provider's model in your own cloud account), or **Private** (run by or for your organization). A conversation never moves to a less private level. |
+
+## Files and the library
+
+| Term | Meaning |
+| :--- | :--- |
+| **Held file** | A file in Protect files that does not match its template well enough, has no text, or cannot be read. It stays on the computer, not uploaded, until someone chooses to protect it anyway or skip it. |
+| **Library** | Your organization's collection of verified, signed documents, organized in datasets, which AI applications can search through Fathom. |
+| **Library tools** | Tools that let AI applications search the library and read its documents. |
+| **Protect files** | The section of the desktop app where anyone protects a whole folder of documents with a template. Sensitive fields are encrypted or redacted on the computer, and only the protected copies are uploaded to a library. The original files never change. |
+| **Protection history** | The desktop app's list of Protect files runs and watched-folder checks on that computer, with each file's outcome. It never holds values. |
+| **Template** | A description of one kind of form, such as a patient intake form: which fields hold sensitive values, how to find each one, and whether each is encrypted or redacted. Owners and admins create templates in the desktop app from one sample document. |
+| **Template draft** | A template saved on one computer and not yet published. Drafts are never used by Protect files. |
+| **Watched folder** | A folder that Protect files checks again every 15 minutes, hourly, or daily while the app runs, protecting only new or changed files. |
+
+## People and access
+
+| Term | Meaning |
+| :--- | :--- |
+| **Directory sync** | SCIM: your identity provider adds, updates, and suspends members and their groups automatically. Set up under **Settings**, **Directory sync**. |
+| **Domain** | An email domain your organization proves it owns with a DNS record. People with that email domain can then join automatically. |
+| **Everyone group** | The built-in group that holds every member of the organization. It cannot be renamed, deleted, or edited by hand. |
+| **Group** | A named set of people in an organization. Groups decide who sees a restricted library and whose conversations are captured; they never grant permissions. |
+| **Member** | A person in an organization. Each member has one role. |
+| **Role** | What a member may do: **Owner** (everything), **Admin** (everything except deleting the organization, viewing the roles table, and reading captured conversations), or **Member** (view access, plus the library and the Playground). See [roles](/karst_fathom/admin/web-console#roles). |
+| **Single sign-on** | Signing in through your organization's own identity provider, over OpenID Connect or SAML. Set up under **Settings**, **Single sign-on**. |
+
+## Evidence and records
+
+| Term | Meaning |
+| :--- | :--- |
+| **Audit log** | The record of every event in the organization: changes, sign-ins, library reads, decryptions, and every opened captured conversation. |
+| **Capture** | Keeping the content of AI conversations, encrypted under your organization's own keys, so owners can review them. On by default; every reading is logged, and each person must acknowledge a notice first. |
+| **Capture level** | How much is kept: **Off**, **Sent** (what the model received and its reply), or **Sent and original** (also the text before protection). |
+| **Conversation tag** | A topic, such as Legal or Finance, that the desktop apps attach to a captured conversation as a best guess from what the person wrote. |
+| **Organization key** | Your organization's master encryption key, built from post-quantum and classic algorithms. Encrypted values can be restored only with it. |
+| **Receipt** | Signed evidence of one AI exchange: when, which application and model, and what kinds of values were protected. It never contains the values. |
+| **Reports** | Web console pages under **Activity** that summarize the AI program, company usage, and user activity, with CSV downloads. They show metadata only, never conversation content. |

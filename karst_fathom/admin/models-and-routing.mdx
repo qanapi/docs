@@ -1,0 +1,109 @@
+---
+title: "AI models and sensitivity routing"
+sidebarTitle: "Models and routing"
+description: "Register the AI models your organization uses, mark how private each one is, and route sensitive conversations to more private models."
+---
+
+The **AI models** page, under **Settings**, is your organization's model registry. Each AI service your organization uses is registered once, with the address that serves it, the key Fathom uses for it, and how private it is. The endpoint policy chooses its allowed models and its routing destinations from this registry.
+
+Everyone can view the registry. Owners and admins add, edit, test, and delete connections and models.
+
+## Connections and models
+
+A **connection** is an address that serves models, such as Anthropic's service or a model server your organization runs. A **model** is one model identifier that a connection serves. Every organization starts with Anthropic and OpenAI connections.
+
+### Add a connection
+
+<Steps>
+  <Step title="Choose who runs it">
+    Open **Settings**, **AI models**, and select **Add a connection**. Under **Who runs it**, choose the provider, for example **Anthropic**, **OpenAI**, **xAI**, **Amazon Web Services**, **Microsoft Azure**, **Google Cloud**, or **Custom** (your own server, such as vLLM or Ollama). Your choice fills in the fields below, which you can then change.
+  </Step>
+  <Step title="Fill in the details">
+    - **Name.** A name for the connection.
+    - **API format.** How Fathom talks to it, for example Anthropic or OpenAI-compatible.
+    - **Address.** The service address. For an OpenAI-compatible server, include `/v1`. The address must be public and use HTTPS, unless the connection is reachable from your network only.
+    - **Provider key.** One of your saved [provider keys](/karst_fathom/admin/keys), or **No key needed**.
+    - **Region**, for cloud providers that ask for one.
+  </Step>
+  <Step title="Set how private it is and where it can be reached">
+    - **How private it is.** **Frontier**, **Your cloud**, or **Private**. See [trust levels](#trust-levels).
+    - **Reachable from.** **Qanapi only**, **Your network only**, or **Qanapi and your network**. A model in your office usually answers your computers but not Qanapi. Qanapi tests and calls only connections it can reach.
+  </Step>
+  <Step title="Save and test">
+    Save the connection, then select **Test**. The connection shows **Connected**, **Not answering**, or **Not tested**. Testing also lists the models the connection serves, so you can add them in one step.
+  </Step>
+</Steps>
+
+To stop using a connection without deleting it, edit it and turn off **Active**. Inactive connections are kept but never called. Deleting a connection or model that something still uses is refused, with a list of what uses it.
+
+### Add a model
+
+On a connection, select **Add a model** and enter:
+
+- **Model identifier.** The identifier the provider expects in requests.
+- **Display name** (optional).
+- **What it accepts**: **Tool use**, **Images**, **Documents**, and **Extended thinking**.
+- **Default for this connection**, and whether the model is **Active**.
+
+### Make models available to computers
+
+Computers can use a connection only when it is in the Anthropic or OpenAI format, active, and reachable from your network (**Your network only** or **Qanapi and your network**). Choose which connections computers may use, and each format's default model, in the **AI models** section of the [endpoint policy](/karst_fathom/admin/endpoint-policy#ai-models).
+
+## Trust levels
+
+Each connection has a trust level that says how private it is.
+
+| Level | Meaning |
+| :--- | :--- |
+| **Frontier** | A model provider's own service. |
+| **Your cloud** | A provider's model in your own cloud account. |
+| **Private** | Run by or for your organization. |
+
+Routing never moves a conversation to a less private level than one it has already used.
+
+## Sensitivity routing
+
+Sensitivity routing sends conversations that contain sensitive information to a more private model, such as one your organization runs. It uses the [sensitivity tier](/karst_fathom/admin/training-profiles) of each label: internal, confidential, or restricted.
+
+### Set up routing
+
+<Steps>
+  <Step title="Register the destination">
+    Add the private model's connection and model on the **AI models** page, reachable from your network.
+  </Step>
+  <Step title="Set label tiers">
+    Set the tier of each of your labels on your [training profile](/karst_fathom/admin/training-profiles).
+  </Step>
+  <Step title="Turn on routing">
+    Open **Protection**, **Policy**. Under **Sensitivity routing**, turn on **Route sensitive conversations**.
+  </Step>
+  <Step title="Add rules">
+    Select **Add rule** and fill in:
+
+    - **Name.**
+    - **When a value is**: **Internal or higher**, **Confidential or higher**, **Restricted**, or **Any tier (labels only)**.
+    - **Or when one of these labels is found**: specific labels, such as `TRADING_STRATEGY`.
+    - **Send to**: the destination model.
+
+    Use the arrows to put rules in order.
+  </Step>
+  <Step title="Publish">
+    Publish the policy. Computers apply it at their next policy check.
+  </Step>
+</Steps>
+
+### How routing decides
+
+- **First match wins.** Rules are checked in order, and the first rule that matches picks the model. Conversations that no rule matches use the default model for their application.
+- **Stay or go more private.** Once a conversation moves to a more private model, it stays there. A conversation never moves to a less private model.
+- **Refuse rather than fall back.** If the chosen model cannot be reached, is turned off, or cannot handle the request (for example, a request with images sent to a model that does not accept images), the request is refused with a message that names the destination and the reason. It is never sent to the default model or anywhere else.
+
+If a rule's destination is deleted or turned off, the Policy page marks it **This model is unavailable**. You can still publish, but requests that match the rule are refused until you choose another model or remove the rule.
+
+**Private models see real values.** When a conversation is routed to a model on a connection marked **Private**, turning this on sends found values as typed instead of as placeholders, so the model can work with them. Models at other trust levels always receive placeholders, or redacted or encrypted values, as the policy says.
+
+### Where routing applies
+
+Routing applies to Claude Desktop and Claude Code on Mac when they use your organization's keys through Fathom's local gateway. When a request matches a rule but cannot be routed (on Windows, or for Claude Desktop in subscription mode), Fathom refuses it rather than sending it to the default model.
+
+On a Mac, a routed reply includes a note beginning "Routed by Qanapi Fathom" that says which model answered and why.

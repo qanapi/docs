@@ -1,0 +1,62 @@
+---
+title: "Updates and support on Windows"
+sidebarTitle: "Updates and support"
+description: "How Qanapi Fathom for Windows updates itself, how to report a problem, and how to uninstall the app."
+---
+
+Qanapi Fathom for Windows keeps itself up to date from your organization's web console. This page explains how updates install, how to report a problem to Qanapi, and how to uninstall the app cleanly.
+
+## Updates
+
+Fathom learns of a new release when it checks in with your organization. It also checks 30 seconds after it starts and every four hours after that. It downloads each update in the background. Your administrator chooses how updates install.
+
+| Setting | What happens |
+| :--- | :--- |
+| Automatic (the default) | The update installs at the next idle moment, after 10 seconds without an AI request. |
+| Ask the person | The window shows **Restart to update**. Select it to install the update. The update also installs the next time the app quits or starts. |
+
+A critical update installs within 30 minutes, whichever setting your organization uses.
+
+To check for an update yourself, open **Settings**, and under **Updates**, select **Check for updates**.
+
+## Report a problem
+
+<Steps>
+  <Step title="Open the report form">
+    Select **Report an issue** at the bottom of the window's sidebar, or in **Settings** under **Help**.
+  </Step>
+  <Step title="Describe the issue">
+    Choose **Problem**, **Question**, **Idea**, or **Kudos**, and write a message of up to 5,000 characters. Values that match your organization's protection rules are removed from the message before it is sent. Do not include sensitive data.
+  </Step>
+  <Step title="Add details">
+    Leave **Include diagnostics** on to add versions and status information. Diagnostics never include the content of your requests or any credentials. You can also attach up to three screenshots.
+  </Step>
+  <Step title="Send the report">
+    Select **Send**. The app shows a **Reference**. Quote it if you contact Qanapi about the report.
+  </Step>
+</Steps>
+
+<Warning>
+  Screenshots are sent as they are, without redaction. Check them for sensitive information before you attach them.
+</Warning>
+
+Fathom sometimes offers an optional rating from 1 to 5 with a report. You can also email [support@qanapi.com](mailto:support@qanapi.com).
+
+To view diagnostics without sending a report, open **Settings** and go to **Diagnostics**. This section also shows the Claude Desktop version and notes any Claude Desktop traffic that Fathom did not recognize. Select **Copy diagnostics** or **Save as file** to share them with your administrator or Qanapi support when asked.
+
+## Uninstall Qanapi Fathom
+
+<Steps>
+  <Step title="Remove this PC from your organization (optional)">
+    To also remove this PC from your organization, open **Settings** in Qanapi Fathom and select **Sign out and remove this PC** first.
+  </Step>
+  <Step title="Uninstall the app">
+    Open Windows **Settings**, then **Apps**. On Windows 11, select **Installed apps**; on Windows 10, select **Apps & features**. Find Qanapi Fathom and select **Uninstall**.
+  </Step>
+</Steps>
+
+Uninstalling puts Claude Desktop, Claude Code, and Codex back on their own settings.
+
+<Note>
+  If your organization requires Qanapi Fathom on your PC, check with your administrator before you uninstall it.
+</Note>

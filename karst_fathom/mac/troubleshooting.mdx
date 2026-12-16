@@ -1,0 +1,47 @@
+---
+title: "Troubleshoot Qanapi Fathom for Mac"
+sidebarTitle: "Troubleshooting"
+description: "Common messages and statuses in Qanapi Fathom for Mac, their likely causes, and what to do."
+---
+
+This page lists messages you may see in an AI application or in Qanapi Fathom for Mac, what usually causes them, and what to do. Messages that Fathom adds to an AI application appear in place of the AI model's reply. When a step needs your administrator, the linked page explains what they do. If a problem continues, [report it](/karst_fathom/mac/updates-and-support) from the app.
+
+## Messages in AI applications
+
+| Message | Likely cause | What to do |
+| :--- | :--- | :--- |
+| "Qanapi Fathom could not check this message against your organization's policy, so it was not sent." | The training profile has not loaded yet, the on-device model cannot run, or a classification error occurred. | Wait a moment, then open **Protection** and select **Sync now**. If the message ends "Reinstall Qanapi Fathom.", reinstall the app. Otherwise, ask your administrator to check the [training profile](/karst_fathom/admin/training-profiles). |
+| "Your organization's policy blocked this message because it contains..." | Your organization's policy blocks messages that contain the listed kinds of sensitive values. | Remove that information and send the message again. |
+| "...Open Qanapi Fathom and acknowledge the notice to continue." | You have not acknowledged the conversation capture notice. | Select **Review** in the menu bar panel, then **Acknowledge**. |
+| "...which needs macOS 26 or later on this Mac. Update macOS to continue." | Your organization captures conversations, and this version of macOS cannot encrypt them. | Update macOS to version 26 or later. |
+| "...and there was no answer, so nothing was sent." | The prompt for images and files was not answered within 60 seconds. | Send the message again and answer the prompt. |
+| "Qanapi Fathom could not send this conversation to..." | Your organization's routing rules allow this conversation only on a specific AI model, and that model could not be reached. Nothing was sent to another model. | Try again later. If it continues, ask your administrator to check the destination in [Models and routing](/karst_fathom/admin/models-and-routing). |
+| "Protection is paused by your organization's Qanapi plan..." | Your organization's plan is paused. | Ask an owner of your organization to check the plan. |
+| Harmless words are replaced by placeholders | The classifier sometimes flags ordinary terms under your organization's custom labels. | Ask your administrator to add examples of these terms as not sensitive in the [training profile](/karst_fathom/admin/training-profiles). |
+
+## Statuses in Qanapi Fathom
+
+| Status | Likely cause | What to do |
+| :--- | :--- | :--- |
+| Claude Desktop shows **Not protected** and **Using Claude.ai** | In gateway mode, Claude Desktop is still signed in to a Claude.ai account. | Select **Relaunch Claude Desktop**. |
+| **Claude Desktop is not protected** on **Overview** | A protection check failed. The detail gives the reason. | Follow the detail. Usually, relaunch Claude Desktop, or open **Applications** and set it up again. |
+| An application shows **Waiting for a request** | No request from the application has reached Fathom yet. | Send a message from the application, then check **Activity**. |
+| **Needs certificate trust** | The macOS password prompt for Fathom's local certificate was cancelled. | Under **Applications**, select **Configure automatically**, then enter your Mac password. |
+| **Needs API key** | Codex needs an OpenAI key that your organization provides. | Ask your administrator to add the key. See [Keys](/karst_fathom/admin/keys). |
+| The connection to your organization shows **Cached** | Fathom cannot reach your organization. Protection continues with the last policy received. | Check your network connection, then select **Sync now** in **Protection**. |
+| **Protection is off** | The local gateway is not running. | Quit and reopen Qanapi Fathom. |
+| Subscription mode looks set up, but your Claude.ai chats produce no receipts | A device management (MDM) profile manages Claude Desktop's settings and overrides Fathom's. | Ask your IT team to add Fathom's proxy setting to the profile, or to stop managing Claude Desktop's settings. |
+
+## Sign-in and enrollment
+
+| Message | Likely cause | What to do |
+| :--- | :--- | :--- |
+| "This endpoint was revoked by your organization..." | An administrator revoked this Mac. | Ask your administrator to restore it on the Endpoints page. See [Endpoints and activity](/karst_fathom/admin/endpoints-and-activity). |
+| "The control plane did not accept this Mac's request signature." | The Mac's clock is wrong. | In System Settings, set the date and time automatically, then try again. |
+| "This Mac's signing key is already enrolled for another person or organization." | This Mac was enrolled before, by another person or in another organization. | Ask your administrator to delete the earlier endpoint on the Endpoints page. See [Endpoints and activity](/karst_fathom/admin/endpoints-and-activity). |
+| "You are not in an organization yet" | Your account does not belong to an organization. | Ask your administrator to invite you, then select **Check again**. See [Members](/karst_fathom/admin/members). |
+| "You cannot add documents to any library" in **Protect files** | You do not have access to a library. | Ask your administrator for access. See [Library](/karst_fathom/admin/library). |
+
+## Contact support
+
+If none of these steps help, select **Report an issue** in the app with **Include diagnostics** turned on, or email [support@qanapi.com](mailto:support@qanapi.com) with the **Reference** the app shows after you send a report.
