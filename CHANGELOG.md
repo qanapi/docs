@@ -4,22 +4,6 @@ All notable changes to the Qanapi documentation site (https://docs.qanapi.com) a
 to 1.2.1 were assigned from the commit history when this file was created on 2026-10-13, and each of those dates is the
 date of the last commit in that release.
 
-## [1.7.0] - 2026-12-17
-
-The new Karst_Fathom section documents Qanapi Fathom: getting started, the Mac and Windows apps, administration in
-the web console, and the Grok Bot beta.
-
-### Added
-
-- A Karst_Fathom section in the Documentation tab, next to Karst_Gorge, with an overview of Qanapi Fathom, a
-  quickstart for new organizations, and a list of key terms.
-- Mac app and Windows app guides: installing and signing in, setting up AI applications, everyday use, Protect
-  files, updates and support, and troubleshooting.
-- Administration guides for owners and admins: the web console, members, domains, single sign-on and directory sync,
-  groups, the endpoint policy, training profiles, AI models and routing, keys, the library, templates, endpoints and
-  activity, and captured conversations.
-- Grok Bot (Beta) guides: what Grok Bot protection does, connecting a team, and the Grok Bot dashboard.
-
 ## [1.6.0] - 2026-12-15
 
 The API reference now covers the new swap endpoint and documents API usage limits, rate limits, and their response
