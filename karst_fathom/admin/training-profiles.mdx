@@ -1,0 +1,89 @@
+---
+title: "Training profiles and the Classification Playground"
+sidebarTitle: "Training profiles"
+description: "Teach Qanapi Fathom what is sensitive for your organization with labels and examples, then test and correct it in the Classification Playground."
+---
+
+A training profile tells classification what is sensitive for your organization: the kinds of values to find (labels), examples of sensitive and non-sensitive values, how sensitive each label is, and how confident the model must be. It is context for the model, not a retrained model. Each computer downloads the profile your [endpoint policy](/karst_fathom/admin/endpoint-policy#classification) names and classifies text on the device with it.
+
+Everyone can view training profiles under **Protection**, **Training profiles**. Owners and admins create and change them.
+
+## Create a profile
+
+<Steps>
+  <Step title="Start the profile">
+    Open **Protection**, **Training profiles**, and select **Create profile**. Enter a **Profile name**.
+  </Step>
+  <Step title="Describe your policy">
+    Under **Classification policy**, describe what your organization treats as classified, and what should be left alone. This text guides the server-side Classification Agent used for testing in the Playground; the on-device model uses the labels and examples below.
+  </Step>
+  <Step title="Add labels">
+    Under **Custom labels**, add the kinds of values you want found, such as `PROJECT_CODENAME` or `MATTER_NUMBER`. Labels are stored in capital letters.
+  </Step>
+  <Step title="Add examples">
+    Under **Labels and examples**, add short values, such as a name, a code, or a number, not sentences. For each, enter the **Value**, choose a **Label**, and set whether **This is classified**. Select **Add example**.
+
+    Sensitive examples are always protected when they appear. Non-sensitive examples keep public context, such as a product name your teams use every day, from being protected.
+  </Step>
+  <Step title="Set tiers">
+    Under **Sensitivity tiers**, set each label's tier: **Internal** (coarse or public attributes, such as a city), **Confidential** (personal and customer data, company material), or **Restricted** (identifiers, credentials, health, controlled data). Labels start as Confidential. [Routing rules](/karst_fathom/admin/models-and-routing#sensitivity-routing) use these tiers.
+  </Step>
+  <Step title="Set the minimum confidence">
+    Under **Detection**, set the **Minimum confidence**. Model findings below this score are discarded. Examples always apply, whatever the score.
+  </Step>
+  <Step title="Save">
+    Select **Create profile** (or **Save profile** when editing).
+  </Step>
+</Steps>
+
+## Use the profile on computers
+
+A profile protects computers only when the endpoint policy uses it. If the profile shows **Not used by your endpoint policy yet**:
+
+1. Open **Protection**, **Policy**.
+2. Under **Classification**, turn on **Classify requests** and choose the profile as the **Training profile**.
+3. Publish the policy.
+
+Each computer downloads the profile and keeps classifying with it while offline. Changes to the profile reach computers without a new policy version.
+
+## Public names
+
+Well-known names, such as AI products and vendors, common platforms, standards, your organization's name, and your verified domains, are not protected on their own, whatever label the model matched them to. Ordinary words that could also be code names are not on this list.
+
+Your examples take precedence. If one of your sensitive examples matches a well-known name, for example a project that shares its name with a product, Fathom keeps protecting it. For other public terms that are flagged, add a non-sensitive example.
+
+## Test in the Classification Playground
+
+The Classification Playground tests a profile against real text and lets you correct the result in place. Corrections are saved to the profile, so every computer that uses it applies them.
+
+<Steps>
+  <Step title="Open the Playground">
+    On the profile's page, select **Open in Playground**, or open **Advanced**, **Playground**, **Classification**.
+  </Step>
+  <Step title="Choose an agent and a profile">
+    Choose an **Agent** and the **Training profile**. The Playground uses a server-side Classification Agent, listed under **Advanced**, **Fathom Agents**. If no agent is available, contact your Qanapi representative.
+  </Step>
+  <Step title="Add text">
+    Paste text into **Text to classify**, load an invented sample document, or choose **Select a file** (.txt, .rtf, .csv, or .docx, up to 10 MB).
+  </Step>
+  <Step title="Classify">
+    Select **Classify**. Each finding is highlighted in its label's color. Hover over a highlight to see its label, where it came from (a training example or the model), its confidence, and the model's reason.
+  </Step>
+  <Step title="Correct the result">
+    - Select a highlight and choose **Not sensitive** to add the value as a non-sensitive example.
+    - Select any other text, pick or type a label, and choose **Add example** to add it as a sensitive example.
+    - Move **Minimum confidence** to see which findings a different threshold keeps, then select **Save to profile** to keep it.
+
+    Select **Classify** again to see how the model responds to the updated profile. Everyone can run the Playground; saving corrections needs the owner or admin role.
+  </Step>
+</Steps>
+
+<Note>
+  Computers never use Classification Agents. They classify on the device with the same profile, so the Playground is a close guide to what computers find, apart from differences between the models.
+</Note>
+
+## Limits
+
+- Classification currently works on English text.
+- Images and files sent to AI applications are not classified; the policy's [images and files](/karst_fathom/admin/endpoint-policy#images-and-files) setting decides what happens to them.
+- Under your own custom labels, the on-device model sometimes flags well-known names that are not on the public names list. Add a non-sensitive example for each one you see.

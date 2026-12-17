@@ -1,0 +1,155 @@
+---
+title: "Provider keys and organization keys"
+sidebarTitle: "Keys"
+description: "Add the AI provider keys Fathom uses for your organization, and manage the post-quantum organization key that protects encrypted values."
+---
+
+Qanapi Fathom uses two kinds of keys that owners and admins manage in the web console at [https://qanapi.ai](https://qanapi.ai):
+
+- **Provider keys** are your organization's API keys for AI providers such as Anthropic and OpenAI. Fathom uses them to reach those providers on your behalf.
+- **Organization keys** are your organization's encryption keys. Fathom uses them to protect the values it encrypts, the documents protected with templates, and captured conversations, so that people you authorize can restore the originals.
+
+## Who can do what
+
+| Task | Owner | Admin | Member |
+| :--- | :--- | :--- | :--- |
+| View provider keys (masked) | Yes | Yes | Yes |
+| Add, edit, reveal, or delete provider keys | Yes | Yes | No |
+| Open the Encryption page and decrypt values | Yes | Yes | No |
+| Rotate, re-wrap, or destroy organization key versions | Yes | Yes | No |
+
+## Provider keys
+
+A provider key lets Fathom send AI requests to a provider with your organization's account. Keys are encrypted at rest, and the web console shows them masked.
+
+### Add a provider key
+
+<Steps>
+  <Step title="Open Provider keys">
+    In the sidebar, open **Settings**, **API keys**, **Provider keys**, then select **Add provider key**.
+  </Step>
+  <Step title="Name the key">
+    Enter a **Key Name** that you will recognize later, such as "Production OpenAI Key".
+  </Step>
+  <Step title="Choose the provider">
+    Under **Provider**, choose Anthropic, OpenAI, xAI, Google Cloud, or Custom (your own server, such as vLLM or Ollama). For most providers, a **Get API Key** link opens the provider's own page for creating a key.
+  </Step>
+  <Step title="Paste the key and test it">
+    Paste the key into **API Key**. For Google Cloud, provide the **Service Account JSON** instead. Select **Test Connection** to confirm that the provider accepts the key.
+  </Step>
+  <Step title="Save">
+    Select **Add API Key**.
+  </Step>
+</Steps>
+
+### Use a provider key
+
+A provider key does nothing on its own. Choose it for a connection on the **AI models** page, so that computers can send requests through that connection. See [AI models and routing](/karst_fathom/admin/models-and-routing).
+
+The endpoint policy decides whether computers use your organization's keys at all. On the **Policy** page, under **AI models**, **Advanced**, **API keys** offers two choices:
+
+| Choice | What happens |
+| :--- | :--- |
+| **Your organization's keys (recommended)** | Computers receive the key of each allowed connection. Claude Desktop, Claude Code, ChatGPT, and Codex work without any setup by the person. |
+| **Each person's own sign-in or key** | No organization key is sent. Claude Code keeps each person's Claude sign-in, Claude Desktop needs each person to paste an Anthropic API key, and Codex and ChatGPT do not work. |
+
+See [Endpoint policy](/karst_fathom/admin/endpoint-policy) for the rest of the policy.
+
+<Note>
+  When Claude Desktop runs in subscription mode, people use their own Claude plans and no provider key is needed for it. Fathom still protects that traffic on the computer.
+</Note>
+
+### View, change, or delete a provider key
+
+Select a key in the list to open it. Owners and admins can:
+
+- Select **Reveal** to see the full key, or **Copy** it. Revealing or copying the full key is recorded in the activity log.
+- Select **Edit** to rename the key or replace its value. Leave the value empty to keep the current key.
+- Select **Delete** to remove the key. This cannot be undone. While a connection on the **AI models** page still uses the key, Fathom refuses to delete it and names that connection: choose another key for the connection first.
+
+## Organization keys and encryption
+
+When the endpoint policy is set to encrypt sensitive values, Fathom replaces each value with an encrypted token instead of removing it. A token looks similar to `[ENCRYPTED:ACCOUNT_NUMBER:q1.…]`. The AI provider receives only the token. People you authorize can later restore the original value on the **Encryption** page.
+
+The same organization key also protects:
+
+- Documents protected with a [template](/karst_fathom/admin/templates) before they reach a library.
+- [Captured conversations](/karst_fathom/admin/conversations).
+- Documents in your [library](/karst_fathom/admin/library).
+
+### How the protection works
+
+Fathom uses envelope encryption, which the web console describes as "Quantum-resistant envelope encryption, keys managed by Qanapi":
+
+- **Data keys.** Each conversation on a computer, and each library document, gets its own AES-256 data key. Values are encrypted with that data key.
+- **Organization key.** Each data key is then wrapped (encrypted) to your organization key with **X-Wing**, a hybrid of ML-KEM-768 (NIST FIPS 203) and X25519. The **Algorithm** column on the Encryption page shows it as "X-Wing (ML-KEM-768 + X25519)".
+- **Hybrid design.** X-Wing remains secure as long as either ML-KEM-768 or X25519 remains secure. ML-KEM-768 is a post-quantum algorithm, so data keys stay protected against an attacker who records encrypted data today and tries to decrypt it later with a quantum computer.
+- **Tokens hold no key material.** A token sent to an AI provider can only be opened with its data key, and data keys exist outside your computers only in their wrapped form.
+
+Keep these limits in mind:
+
+- **Qanapi manages the organization key.** Its private key is stored, encrypted, on the Qanapi control plane. This is what allows authorized people in your organization to decrypt values in the web console.
+- **Not every part of Fathom is post-quantum.** The post-quantum protection applies to how data keys are wrapped. Receipt signatures, for example, use ES256 (ECDSA with P-256).
+- **The desktop apps cannot decrypt.** A computer holds data keys only for its own conversations and never holds the organization's private key.
+- **Encryption on a Mac needs macOS 26 or later.** On an earlier version, Fathom redacts the value instead and records that it did.
+
+### The Encryption page
+
+Open **Activity**, **Encryption**. The **Organization keys** table lists each key version:
+
+| Column | Meaning |
+| :--- | :--- |
+| **Version** | The version number and the date it was created. |
+| **Status** | **Active** (used for new data keys), **Retired** (still decrypts, no longer used for new data keys), or **Destroyed** (its private key is gone). |
+| **Algorithm** | The key's algorithm, X-Wing (ML-KEM-768 + X25519). |
+| **Fingerprint** | A short form of the key's fingerprint, with a button to copy the full value. |
+| **Data keys** | How many data keys are wrapped to this version. |
+
+### Rotate, re-wrap, and destroy
+
+<Steps>
+  <Step title="Rotate the key">
+    Select **Rotate key** and confirm. Fathom creates a new version and retires the current one. Existing values stay readable. Computers use the new version for new conversations after their next configuration refresh.
+  </Step>
+  <Step title="Re-wrap the data keys">
+    On a retired version that still has data keys, select **Re-wrap** and confirm. Fathom moves its data keys to the active version. Tokens do not change, so values encrypted earlier remain restorable.
+  </Step>
+  <Step title="Destroy the retired version">
+    When a retired version has no data keys left, select **Destroy** and confirm. Fathom deletes that version's private key. This cannot be undone.
+  </Step>
+</Steps>
+
+<Warning>
+  Destroy a version only after re-wrapping its data keys. The **Destroy** button appears only when no data key depends on that version.
+</Warning>
+
+### Decrypt values
+
+<Steps>
+  <Step title="Paste the text">
+    On the **Encryption** page, paste text that contains encrypted values into the **Decrypt** card. The text can be a prompt, a reply, or a document's text.
+  </Step>
+  <Step title="Decrypt">
+    Select **Decrypt**. Fathom lists each token it found, with its label and data key, and shows the **Decrypted text**, which you can copy.
+  </Step>
+</Steps>
+
+Each token shows one of these results:
+
+| Result | Meaning |
+| :--- | :--- |
+| **Decrypted** | The original value was restored. |
+| **Unknown data key** | The token's data key is not known to your organization. It may belong to another organization, or its data key never reached Qanapi. |
+| **Could not decrypt** | The token is damaged. AI models sometimes alter long random strings when they repeat them, and an altered token cannot be restored. |
+
+Every decryption is recorded in the audit log with the labels and data keys used, never the values.
+
+<Note>
+  Redacted values, which look similar to `[REDACTED:EMAIL]`, are removed for good and cannot be restored.
+</Note>
+
+## Related pages
+
+- [Endpoint policy](/karst_fathom/admin/endpoint-policy): choose Encrypt as the protection mode.
+- [Templates](/karst_fathom/admin/templates): restore values in protected documents.
+- [Key terms](/karst_fathom/key-terms)

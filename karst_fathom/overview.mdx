@@ -1,0 +1,84 @@
+---
+title: "Qanapi Fathom overview"
+sidebarTitle: "Overview"
+description: "How Qanapi Fathom protects sensitive data in AI applications on Mac and Windows computers and keeps signed evidence of every exchange."
+---
+
+Qanapi Fathom protects what people send to AI applications. A small app on each Mac or Windows computer checks every AI request against your organization's policy before the request leaves the computer. Sensitive values are replaced with placeholders, encrypted, or removed, or the request is refused. Every exchange leaves a signed receipt that shows what was protected without storing what was said. Administrators manage the organization from the web console at [https://qanapi.ai](https://qanapi.ai).
+
+<Tip>
+  Setting up a new organization? Start with the [quickstart](/karst_fathom/quickstart). New to the vocabulary? See [key terms](/karst_fathom/key-terms).
+</Tip>
+
+## How it works
+
+| Part | What it does |
+| :--- | :--- |
+| **Local gateway** | AI applications on the computer send their requests to Fathom first, on the same computer. Fathom applies the policy, then forwards the request to the AI provider. |
+| **On-device classification** | Fathom finds sensitive values with pattern rules, your keywords, the examples in your [training profile](/karst_fathom/admin/training-profiles), and a small AI model that ships inside the app. No text is sent anywhere to be classified. |
+| **Protection mode** | Your policy decides what happens to each finding: **Monitor** (record it and send the request unchanged), **Redact** (remove it), **Encrypt** (replace it with a value only your organization can decrypt), or **Block** (refuse the request). |
+| **Protected values in replies** | A sensitive value can leave the computer as a placeholder, similar to `[EMAIL_1]`. Fathom puts the real value back in the reply the person reads, so the AI model never sees it. |
+| **Sensitivity routing** | Conversations that contain sensitive information can go to a more private AI model, such as one your organization runs. If that model cannot be reached, the request is refused, never sent elsewhere. |
+| **Signed receipts** | Each exchange produces a receipt signed with a key held in the Mac's Secure Enclave or the PC's TPM. A receipt records when, which application and model, and what kinds of values were protected. It never contains the values. |
+| **Protection checks** | Every 30 seconds the app confirms that it still protects each application it is set to protect. If a check fails, the computer shows **Not protected** and owners and admins receive an email. |
+| **Web console** | Owners and admins set one policy for the whole organization, invite people, review activity and receipts, and manage keys at [https://qanapi.ai](https://qanapi.ai). |
+
+## What Fathom finds
+
+- **Common sensitive values.** Email addresses, phone numbers, and US Social Security numbers are always protected when redaction is on. Credentials and API keys, and financial information such as card numbers, can be added.
+- **Your own patterns.** Regular expressions for values such as matter or account numbers.
+- **Keywords.** Words and phrases that must never reach a model, such as project code names or client names.
+- **Your training profile.** Labels and examples that teach the on-device model what is sensitive for your organization. Classification currently works on English text. Images and files are not classified; the policy decides whether they are sent.
+
+Well-known public names, such as the names of AI products or your own organization's name, are not protected on their own.
+
+## Supported AI applications
+
+| Application | What is covered | Mac | Windows |
+| :--- | :--- | :--- | :--- |
+| **Claude Desktop** | Chat, the Code tab, and Cowork | Yes | Yes (also needs the Virtual Machine Platform feature and Git for Windows) |
+| **Claude Code** | The terminal, the VS Code and JetBrains extensions, and the Code tab in Claude Desktop | Yes | Yes |
+| **Codex** | The Codex terminal tool and Codex in the ChatGPT app; needs an organization OpenAI key | Yes | Yes |
+
+For each application, the policy sets **Required**, **Recommended**, or **Blocked**. See [applications](/karst_fathom/admin/endpoint-policy#applications).
+
+Claude Desktop can be protected in one of two ways:
+
+- **Subscription mode** (the default). Claude Desktop stays signed in to each person's own Claude plan. Fathom protects its traffic on the computer, and your organization needs no AI provider key for it.
+- **Gateway mode.** Claude Desktop uses your organization's API key through Fathom's local gateway. Its Claude.ai sign-in is turned off while it is protected.
+
+Fathom can also check Grok Bot prompts and tool calls, as a beta that Qanapi turns on for each organization. See [Grok Bot](/karst_fathom/grok-bot/overview).
+
+Servers and scripts that cannot run the desktop app can use a network gateway hosted by Qanapi. To discuss network gateways, contact your Qanapi representative.
+
+## Requirements
+
+| Item | Requirement |
+| :--- | :--- |
+| **Mac** | macOS 14 or later on Apple silicon. Intel Macs are not supported. Encryption and conversation capture need macOS 26 or later. |
+| **Windows** | Windows 10 or 11, x64 or ARM64. Installs for the signed-in user without administrator rights. |
+| **Web console** | A current web browser. Sign in at [https://qanapi.ai](https://qanapi.ai). |
+| **Account** | An account in a Qanapi organization. Each computer is enrolled in one organization at a time. |
+
+## Privacy and evidence
+
+- **Classification stays on the computer.** The model, your patterns, and your keywords run inside the app.
+- **Receipts hold fingerprints, not text.** Administrators can open any receipt to confirm that it verifies, see what kinds of values were protected, and see which key signed it.
+- **Conversation capture is on by default.** Fathom keeps the content of AI conversations, encrypted under your organization's keys, at the **Sent and original** level for the **Everyone** group. Each person must acknowledge a notice in the app before capture starts, only owners can read captured content by default, and every reading is recorded in the audit log. Your organization is responsible for its own employee notice and consent. See [conversations](/karst_fathom/admin/conversations).
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Mac app" icon="apple" href="/karst_fathom/mac/install">
+    Install Qanapi Fathom on a Mac, sign in, and set up your AI applications.
+  </Card>
+  <Card title="Windows app" icon="windows" href="/karst_fathom/windows/install">
+    Install Qanapi Fathom on a Windows PC, sign in, and set up your AI applications.
+  </Card>
+  <Card title="Administration" icon="user-shield" href="/karst_fathom/admin/web-console">
+    Manage members, the endpoint policy, models, keys, and evidence in the web console.
+  </Card>
+  <Card title="Grok Bot (Beta)" icon="robot" href="/karst_fathom/grok-bot/overview">
+    Check Grok Bot prompts and tool calls before they run.
+  </Card>
+</CardGroup>

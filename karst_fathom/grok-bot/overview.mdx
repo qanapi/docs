@@ -1,0 +1,68 @@
+---
+title: "Grok Bot protection overview"
+sidebarTitle: "Overview"
+description: "How Qanapi Fathom checks Grok Bot prompts and tool calls, watches Grok Bot computers, and what the beta can and cannot do."
+---
+
+<Note>
+  Grok Bot protection is a beta that Qanapi turns on for selected organizations. Contact your Qanapi representative to turn it on. The Grok Bot inference hooks it relies on are also in beta, so both may change.
+</Note>
+
+Grok Bot runs AI agents for your team on computers in the cloud. Qanapi Fathom protects that work from outside those computers: Grok Bot asks Fathom about each request before the model sees it, and about each tool call before it runs. Fathom answers allow or deny, signs every decision, and shows your administrators what happened on a dashboard in the web console.
+
+Once Qanapi turns it on, the web console shows **Grok Bot** with a **Beta** badge under **Advanced** in the sidebar.
+
+## What Fathom does for Grok Bot
+
+| Capability | What it means |
+| :--- | :--- |
+| **Checks prompts** | Before each model call, Fathom checks what the person wrote or attached for sensitive values, such as email addresses, API keys, or payment card numbers. With **Deny** selected, Grok Bot refuses the request and tells the person which kinds of values to remove, never the values themselves. |
+| **Checks tool calls** | Before a tool call runs, Fathom checks what the call would send. It can refuse calls that carry sensitive values, calls that match your tool rules (such as reading secret files or downloading and running a program), and calls to apps or tools you block. |
+| **Watches for planted instructions** | Fathom checks what tools returned during the current turn for text written to steer the AI, such as "ignore your instructions", and can record it or stop the model call that would read it. |
+| **Signs every decision** | Each answer is a signed record that names who made the request, what kinds of values were found, and what Fathom answered. The conversation itself is never stored. |
+| **Shows tools and connected apps** | The dashboard shows every tool and connected app (MCP server) your Grok Bots used, where data went, and which ones carry risk. You can trust or block each one. |
+| **Watches Grok Bot computers** | A collector on each Grok Bot computer reports its specs, running programs, open ports, and security findings from osquery, Trivy, and Falco. |
+| **Names who did what** | When you connect your Cursor team, Fathom shows the member behind each request and, where Cursor allows, whose computer is whose. |
+
+## What decides the answer
+
+- **Only what the person wrote or attached decides.** Values in earlier AI replies, tool calls, and tool results are recorded but never cause a denial, because the person cannot remove them.
+- **A blocked message keeps being denied until it is taken back.** Grok Bot sends a blocked message again with every later request. The person chooses **Edit** to take it back and remove the value, or **Reset** to clear the conversation.
+- **Checks are fast.** Fathom uses pattern rules and the exact examples in your training profile. You can also choose your own Classification Agent to find names, addresses, and anything your training profile describes, within a time limit.
+- **You choose the kinds of values.** You can let single kinds through, such as email addresses, while the rest stay checked.
+
+## What it cannot do
+
+- **It cannot redact inside Grok Bot.** Grok Bot accepts only allow or deny, so Fathom cannot send a cleaned copy of a prompt or rewrite a tool call.
+- **It does not check model replies on their own.** A reply reaches the person before any later request contains it.
+- **It does not check images.** Grok Bot sends only an image's type and size.
+- **It blocks nothing in Shadow Mode.** New inference hooks start in Grok Bot's Shadow Mode, which records denials but lets every request through. Turn on **Enforce Verdicts** in Cursor to let Grok Bot act on Fathom's answers. See [Connect Grok Bot](/karst_fathom/grok-bot/connect).
+- **It treats very large conversations as found.** A conversation over 1,000,000 characters is not checked, and with **Deny** selected it is denied.
+- **Computer reports come from the computers themselves.** The collector runs on the same computer as the agent, so its reports are information the computer sent, not a security boundary.
+
+## Requirements
+
+- A Cursor Enterprise team that uses Grok Bot.
+- A Cursor team administrator to add the inference hook, Team Secrets, and setup in the Cursor dashboard.
+- An owner or admin in your Qanapi Fathom organization.
+
+## Who can do what
+
+| Task | Owner | Admin | Member |
+| :--- | :--- | :--- | :--- |
+| View the Grok Bot dashboard, computers, and findings | Yes | Yes | Yes |
+| Connect the Cursor team and change settings | Yes | Yes | No |
+| Create or replace secrets | Yes | Yes | No |
+| Trust or block apps and tools | Yes | Yes | No |
+| Acknowledge or resolve findings | Yes | Yes | No |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Connect Grok Bot" icon="plug" href="/karst_fathom/grok-bot/connect">
+    Follow the four-step setup guide on the Connection tab.
+  </Card>
+  <Card title="Use the dashboard and settings" icon="gauge" href="/karst_fathom/grok-bot/dashboard">
+    Review decisions, computers, findings, and tools, and tune what Fathom refuses.
+  </Card>
+</CardGroup>

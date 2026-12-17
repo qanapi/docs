@@ -1,0 +1,98 @@
+---
+title: "Use Qanapi Fathom on a Mac"
+sidebarTitle: "Everyday use"
+description: "Read the menu bar status, understand notes in AI replies and notifications, pause protection, and send images and files."
+---
+
+After setup, Qanapi Fathom works in the background. You keep using your AI applications as before, and Fathom checks each request against your organization's policy before it leaves your Mac. Depending on the policy, Fathom replaces sensitive values with placeholders, encrypts or removes them, or refuses the request. Each exchange gets a signed receipt, which is evidence of what was protected and never contains the values. For the terms used here, see [Key terms](/karst_fathom/key-terms).
+
+## The menu bar panel
+
+Select the Qanapi mark in the menu bar to open a panel. The panel shows:
+
+- A status line with a colored dot.
+- Your name and your organization.
+- Counts of **Requests**, **Protected**, and **Signed** since Fathom started.
+- The status of the local gateway and of the connection to your organization.
+- The protected applications, your organization's library datasets, and the latest request.
+- The buttons **Open Qanapi Fathom**, **About Qanapi Fathom**, and **Report an issue**.
+
+The Qanapi Fathom window has these sections in its sidebar: **Overview**, **Applications**, **Datasets**, **Protect files**, **Protection history**, **Activity**, **Protection**, and **Settings**. Owners and admins also see an administration section with **Training profiles** and **Templates**.
+
+## Protection status
+
+The status line in the panel and on **Overview** shows one of the following.
+
+| Status | Meaning |
+| :--- | :--- |
+| **This Mac is protected** (green) | Your organization's policy is in force. If the detail reads "Offline, using the last policy received", Fathom cannot reach your organization right now and keeps protecting with the last policy it received. |
+| **Protection is paused** (amber) | You paused protection. Requests are still signed, but sensitive values are not removed. |
+| **Protection is off** (amber) | The local gateway is not running, so Fathom cannot protect requests. Quit and reopen Qanapi Fathom. |
+| **AI requests are paused** (amber) | Your organization's plan is paused, or the conversation capture notice is waiting for you to acknowledge it. The detail says which. |
+| **Claude Desktop is not protected** (amber) | A protection check found a problem, or Claude Desktop is still signed in to Claude.ai in gateway mode. The detail says what to do, often to relaunch Claude Desktop. |
+| **Not connected** (grey) | This Mac is not enrolled. Sign in to apply your organization's policy. |
+
+## Notes in AI replies
+
+When your organization turns on protected values in replies, a sensitive value leaves your Mac as a placeholder that looks similar to `[EMAIL_1]`. The AI model sees only the placeholder. When the reply comes back, Fathom puts the real value back in a shaded code box and adds a line that begins "Protected by Qanapi Fathom" and names the values the model did not see.
+
+When your organization's routing rules send a conversation to a more private AI model, a line that begins "Routed by Qanapi Fathom" says which model answered and why.
+
+Some things to know:
+
+- If you open the same conversation in Claude on the web or on a phone, you see only the placeholders, because the real values stay on your Mac.
+- In subscription mode, the note appears in Claude Desktop Chat. Cowork replies do not include the note, although their values are still protected.
+
+## Protection notifications
+
+When Fathom replaces sensitive values in a message, the menu bar icon shows a shield for a moment. The first such message in a conversation also brings a macOS notification that says how many values were replaced and what kinds they were. The notification never shows the values. Select it to open **Activity**.
+
+macOS asks once whether to allow notifications from Qanapi Fathom. To turn them off, open **Settings** and turn off **Notify me when a message is protected**.
+
+## Protection checks
+
+Fathom regularly confirms that it still protects every application it is set to protect. Every 30 seconds it checks that its local gateway answers, that its settings for each application are still in place, that Claude Desktop in subscription mode is not connecting to Claude directly, and that protection is not paused. Every 5 minutes it also runs made-up test values through its own protection, without recording or counting them, to confirm that they are removed.
+
+When a check fails:
+
+- The menu bar and **Overview** show, for example, **Claude Desktop is not protected**, with the reason and what to do. Often the fix is to relaunch Claude Desktop, or to open Fathom and set the application up again.
+- The application shows **Not protected** under **Applications**.
+- One notification appears. Select it to open **Overview**. The same problem is not notified again within 30 minutes.
+- Your organization's owners and admins receive an email.
+
+A pause that you chose yourself never triggers a notification.
+
+## Pausing protection
+
+When your organization's policy allows it, **Protection** has a **Pause redaction** switch. While protection is paused, requests are still signed, but sensitive values are not removed. Turn the switch off to resume.
+
+## Images and files
+
+Fathom cannot check the content of images and most files that you attach, so your organization's policy decides what happens to them: they are sent, never sent, or sent only after you approve them.
+
+When the policy asks for your approval, a prompt lists the attachments, each with a checkbox. Select **Send** (or **Send All** or **Send Without Them**) or **Do Not Send**. If you do not answer within 60 seconds, nothing is sent. Fathom remembers your choices for each conversation. To clear them, open **Settings**, then **Advanced**, and select **Forget approved images and files**.
+
+In subscription mode, when a file is not uploaded (because you did not choose it, nobody answered, or the policy blocks files that Fathom cannot check), Fathom shows a short "File not uploaded" notice with the file name and the reason. Claude Desktop itself shows only a failed upload.
+
+## The library
+
+**Datasets** lists your organization's published library of verified documents. When your organization offers library tools, Claude Desktop, Claude Code, and Codex can search the library and read its documents through Fathom. See [Library](/karst_fathom/admin/library).
+
+## Conversation capture and tags
+
+When your organization captures your conversations, Fathom may also tag each captured turn with one of your organization's topics, such as Legal or Finance, after the reply arrives. Fathom decides the tag on your Mac from what you wrote in your newest message, and only the tag names travel with the captured turn. Tagging never delays a request, and tags appear only to administrators in the web console. See [Conversations](/karst_fathom/admin/conversations).
+
+## Quitting
+
+When Claude Desktop, Claude Code, or Codex reach their services through Fathom, they cannot connect while Fathom is closed. For this reason, quitting Fathom names those applications and asks first: **Keep Running**, **Quit Anyway**, or **Uninstall…**. If Fathom stops unexpectedly, it reopens itself.
+
+## Signing out
+
+Open **Settings** and select **Sign out**. Fathom asks how to sign out:
+
+- **Sign out and revoke this device** also removes this Mac from your organization.
+- **Sign out only** keeps this Mac's record in your organization.
+
+Either way, Claude Code and Codex go back to their own settings, Claude Desktop does too when it uses gateway mode, and cached organization credentials are removed from your Mac. While you are signed out, Fathom does not set up any application again.
+
+To remove the app, see [Updates and support on a Mac](/karst_fathom/mac/updates-and-support).
